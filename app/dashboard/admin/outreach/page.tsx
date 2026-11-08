@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
+import { OUTREACH_TARGETS } from '@/lib/outreachTargets'
 import axios from 'axios'
 import { AlertTriangle, ExternalLink, Eye, Loader2, Mail, Plus, Search, Send, Sparkles, Upload } from 'lucide-react'
 import ProtectedRoute from '@/components/ProtectedRoute'
@@ -77,6 +78,8 @@ export default function OutreachPage() {
   const [target, setTarget] = useState('')
   const [count, setCount] = useState(5)
   const [discovering, setDiscovering] = useState(false)
+  const [picked, setPicked] = useState<string[]>([])
+  const [progress, setProgress] = useState('')
   const [showAdd, setShowAdd] = useState(false)
 
   const load = useCallback(async () => {
@@ -98,19 +101,34 @@ export default function OutreachPage() {
     load()
   }, [load])
 
+  const togglePick = (t: string) => setPicked((l) => (l.includes(t) ? l.filter((x) => x !== t) : [...l, t]))
+
+  // Runs the typed target and/or every picked preset, one after another.
   const discover = async () => {
+    const jobs = [...picked, ...(target.trim().length >= 5 ? [target.trim()] : [])]
+    if (!jobs.length) return
     setDiscovering(true)
     setError('')
     setNotice('')
+    let found = 0
+    let added = 0
     try {
-      const { data } = await axios.post('/api/admin/prospects/discover', { target, count })
-      setNotice(`Found ${data.data.found} companies · ${data.data.added} new added to the Queue. Research a few now, or the daily run drafts 3 per day automatically.`)
+      for (let i = 0; i < jobs.length; i++) {
+        setProgress(jobs.length > 1 ? `Searching ${i + 1} of ${jobs.length}…` : '')
+        const { data } = await axios.post('/api/admin/prospects/discover', { target: jobs[i], count })
+        found += data.data.found
+        added += data.data.added
+      }
+      setNotice(`Found ${found} companies · ${added} new added to the Queue. Research a few now, or the daily run drafts 3 per day automatically.`)
+      setPicked([])
       setGroup('queue')
       load()
     } catch (err: any) {
-      setError(err?.response?.data?.message || 'Search failed')
+      setError((err?.response?.data?.message || 'Search failed') + (found ? ` (${added} added before the error)` : ''))
+      if (found) load()
     } finally {
       setDiscovering(false)
+      setProgress('')
     }
   }
 
@@ -190,11 +208,38 @@ export default function OutreachPage() {
               <button
                 type="button"
                 onClick={discover}
-                disabled={discovering || !ai || target.trim().length < 5}
+                disabled={discovering || !ai || (target.trim().length < 5 && picked.length === 0)}
                 className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-teal-600 disabled:opacity-50"
               >
-                {discovering ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />} {discovering ? 'Searching the web…' : 'Find'}
+                {discovering ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />} {discovering ? progress || 'Searching the web…' : picked.length > 1 ? `Find (${picked.length})` : 'Find'}
               </button>
+            </div>
+            <div className="mt-4 space-y-2.5">
+              <p className="text-xs font-semibold text-slate-700">Or pick ready-made targets (select one or more)</p>
+              {Array.from(new Set(OUTREACH_TARGETS.map((t) => t.group))).map((g) => (
+                <div key={g}>
+                  <p className="mb-1 text-[11px] font-medium uppercase tracking-wider text-slate-400">{g}</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {OUTREACH_TARGETS.filter((t) => t.group === g).map((t) => {
+                      const on = picked.includes(t.target)
+                      return (
+                        <button
+                          key={t.label}
+                          type="button"
+                          onClick={() => togglePick(t.target)}
+                          aria-pressed={on}
+                          title={t.target}
+                          disabled={discovering}
+                          className={`rounded-full border px-3 py-1 text-xs font-medium transition ${on ? 'border-teal-600 bg-teal-600 text-white' : 'border-slate-200 bg-white text-slate-600 hover:border-teal-300'}`}
+                        >
+                          {t.label}
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
+              ))}
+              {picked.length > 0 && <p className="text-xs text-slate-500">{picked.length} selected · each search takes 1–3 minutes, keep this tab open.</p>}
             </div>
             <button type="button" onClick={() => setShowAdd((v) => !v)} className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700 hover:underline">
               <Plus className="h-3.5 w-3.5" /> Add companies yourself (one or a CSV list)
