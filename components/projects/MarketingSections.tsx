@@ -2,13 +2,11 @@
 
 import { useEffect, useState } from 'react'
 import axios from 'axios'
-import { AnimatePresence, motion } from 'framer-motion'
 import {
   AlertCircle,
   ArrowRight,
   BarChart3,
   CheckCircle2,
-  ChevronDown,
   Cpu,
   Info,
   Layers,
@@ -22,6 +20,7 @@ import {
 } from 'lucide-react'
 import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal'
 import type { ProjectMarketingProfile } from '@/lib/projectMarketing'
+import FaqList from '@/components/FaqList'
 
 /* ── shared bits ─────────────────────────────────────────────────────────── */
 
@@ -104,9 +103,9 @@ export function HeroHighlights({ items }: { items: ProjectMarketingProfile['high
 
 /* ── about (business value first) ────────────────────────────────────────── */
 
-export function AboutBusiness({ paragraphs }: { paragraphs: string[] }) {
+export function AboutBusiness({ eyebrow, heading, paragraphs }: { eyebrow: string; heading: string; paragraphs: string[] }) {
   return (
-    <SectionShell eyebrow="About ProTrac" title="Production visibility from cutting to finishing">
+    <SectionShell eyebrow={eyebrow} title={heading}>
       <Reveal>
         <div className="space-y-4 rounded-2xl border border-slate-200/80 bg-white p-6 text-[15px] leading-7 text-slate-600 shadow-[0_2px_16px_rgba(15,23,42,0.07)]">
           {paragraphs.map((p) => (
@@ -122,9 +121,17 @@ export function AboutBusiness({ paragraphs }: { paragraphs: string[] }) {
 
 const FEATURE_ICONS = [ScanLine, LayoutDashboard, Layers, BarChart3, ShieldCheck, Workflow, Tv, BarChart3, Settings2]
 
-export function FeatureGrid({ features }: { features: ProjectMarketingProfile['features'] }) {
+export function FeatureGrid({
+  features,
+  eyebrow = 'Features',
+  heading,
+}: {
+  features: ProjectMarketingProfile['features']
+  eyebrow?: string
+  heading: string
+}) {
   return (
-    <SectionShell eyebrow="Features" title="What ProTrac does for your production floor">
+    <SectionShell eyebrow={eyebrow} title={heading}>
       <Stagger className="grid gap-4 sm:grid-cols-2" stagger={0.06}>
         {features.map((f, i) => {
           const Icon = FEATURE_ICONS[i % FEATURE_ICONS.length]
@@ -290,47 +297,9 @@ export function PricingCta({ pricing }: { pricing: ProjectMarketingProfile['pric
 /* ── FAQ ─────────────────────────────────────────────────────────────────── */
 
 export function FaqAccordion({ items }: { items: ProjectMarketingProfile['faq'] }) {
-  const [open, setOpen] = useState<number | null>(0)
   return (
-    <SectionShell eyebrow="FAQ" title="Frequently Asked Questions">
-      <div className="space-y-2">
-        {items.map((item, i) => {
-          const isOpen = open === i
-          return (
-            <div key={item.question} className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white">
-              <h3>
-                <button
-                  type="button"
-                  onClick={() => setOpen(isOpen ? null : i)}
-                  aria-expanded={isOpen}
-                  aria-controls={`faq-panel-${i}`}
-                  id={`faq-button-${i}`}
-                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-bold text-slate-900 transition hover:bg-slate-50"
-                >
-                  {item.question}
-                  <ChevronDown className={`h-4 w-4 flex-shrink-0 text-slate-400 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
-                </button>
-              </h3>
-              <AnimatePresence initial={false}>
-                {isOpen && (
-                  <motion.div
-                    id={`faq-panel-${i}`}
-                    role="region"
-                    aria-labelledby={`faq-button-${i}`}
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.25 }}
-                    className="overflow-hidden"
-                  >
-                    <p className="px-5 pb-5 text-sm leading-7 text-slate-600">{item.answer}</p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          )
-        })}
-      </div>
+    <SectionShell eyebrow="FAQ" title="Frequently Asked Questions" id="faq">
+      <FaqList items={items} defaultOpen={0} idPrefix="project-faq" />
     </SectionShell>
   )
 }
@@ -449,8 +418,8 @@ export function EnquiryForm({ projectTitle }: { projectTitle: string }) {
         email: form.email.trim(),
         phone: form.phone.trim() || undefined,
         inquiryType: 'project_inquiry',
-        serviceNeeded: 'ProTrac',
-        subject: `ProTrac enquiry (${INTEREST_LABELS[interest]}) - ${form.company.trim()}`,
+        serviceNeeded: projectTitle,
+        subject: `${projectTitle} enquiry (${INTEREST_LABELS[interest]}) - ${form.company.trim()}`,
         message,
         website: form.website,
       })
