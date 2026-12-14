@@ -59,8 +59,13 @@ export type ProjectDoc = Record<string, any> & { title: string; slug: string }
 export function normalizeProject<T extends Record<string, any>>(project: T): T {
   const hasProfile = Boolean(getMarketingProfile(project.slug))
   const isPrivate = Boolean(project.privateRepo) || hasProfile // ProTrac's repository is private
-  if (!isPrivate) return project
-  return { ...project, githubUrl: undefined, codeLink: undefined }
+  const next: Record<string, any> = isPrivate ? { ...project, githubUrl: undefined, codeLink: undefined } : { ...project }
+  // Cover fallback: use the first gallery image when no cover/screenshot is set.
+  if (!next.image && !(next.screenshots && next.screenshots.length) && next.gallery?.[0]?.url) {
+    next.image = next.gallery[0].url
+    next.imageAlt = next.imageAlt || next.gallery[0].alt
+  }
+  return next as T
 }
 
 function sortProjects<T extends Record<string, any>>(items: T[]): T[] {

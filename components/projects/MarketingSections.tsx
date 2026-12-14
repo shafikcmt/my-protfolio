@@ -240,7 +240,7 @@ export function TechnicalArchitecture({
     <SectionShell eyebrow="For IT teams" title="Technical Architecture">
       <Reveal>
         <div className="space-y-5 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-[0_2px_16px_rgba(15,23,42,0.07)]">
-          <p className="text-sm leading-7 text-slate-600">{technical.intro}</p>
+          {technical.intro && <p className="text-sm leading-7 text-slate-600">{technical.intro}</p>}
           <div className="flex flex-wrap gap-2">
             {technical.stack.map((t) => (
               <span key={t} className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 ring-1 ring-slate-200">
@@ -262,10 +262,12 @@ export function TechnicalArchitecture({
               <p className="whitespace-pre-line text-sm leading-7 text-slate-600">{description}</p>
             </div>
           )}
-          <p className="flex items-start gap-2 rounded-xl bg-slate-50 px-3 py-2 text-xs leading-5 text-slate-500">
-            <Info className="mt-0.5 h-3.5 w-3.5 flex-shrink-0" />
-            {technical.notClaimed}
-          </p>
+          {technical.notClaimed && (
+            <p className="flex items-start gap-2 rounded-xl bg-slate-50 px-3 py-2 text-xs leading-5 text-slate-500">
+              <Info className="mt-0.5 h-3.5 w-3.5 flex-shrink-0" />
+              {technical.notClaimed}
+            </p>
+          )}
         </div>
       </Reveal>
     </SectionShell>
