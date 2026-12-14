@@ -1,3 +1,5 @@
+import { sortExperience } from '@/lib/experience'
+
 interface TimelineItem {
   company: string
   role: string
@@ -10,7 +12,9 @@ interface ExperienceTimelineProps {
   items: TimelineItem[]
 }
 
-export default function ExperienceTimeline({ items }: ExperienceTimelineProps) {
+export default function ExperienceTimeline({ items: rawItems }: ExperienceTimelineProps) {
+  // Newest first, derived from each entry's period.
+  const items = sortExperience(rawItems)
   return (
     <div className="relative space-y-6">
       {/* Vertical line */}

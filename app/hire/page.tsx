@@ -5,7 +5,6 @@ import {
   AUTHOR_EMAIL,
   AVAILABILITY,
   EXPERIENCE_TIMELINE,
-  PROJECT_LIST,
   RESUME_URL,
   SITE_NAME,
   SITE_URL,
@@ -13,6 +12,10 @@ import {
   WHATSAPP_URL,
   WORK_PROCESS,
 } from '@/lib/constants'
+import { getProjects } from '@/lib/data'
+import { sortExperience } from '@/lib/experience'
+
+export const revalidate = 300
 
 export const metadata: Metadata = {
   title: `Hire Me — Remote Full Stack Developer | ${SITE_NAME}`,
@@ -43,7 +46,10 @@ const FOCUS = [
   },
 ]
 
-export default function HirePage() {
+export default async function HirePage() {
+  const allProjects = await getProjects()
+  const featured = allProjects.filter((p) => p.featured)
+  const selectedProjects = (featured.length > 0 ? featured : allProjects).slice(0, 3)
   return (
     <div className="bg-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -142,14 +148,14 @@ export default function HirePage() {
             </Link>
           </div>
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {PROJECT_LIST.slice(0, 3).map((p) => (
+            {selectedProjects.map((p) => (
               <Link
                 key={p.slug}
                 href={`/projects/${p.slug}`}
                 className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-md"
               >
                 <h3 className="font-bold text-slate-950">{p.title}</h3>
-                <p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-600">{p.description}</p>
+                <p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-600">{p.shortDescription || p.description}</p>
               </Link>
             ))}
           </div>
@@ -160,7 +166,7 @@ export default function HirePage() {
         <div className="container-custom">
           <h2 className="text-2xl font-black text-slate-950 sm:text-3xl">Experience</h2>
           <ol className="mt-8 space-y-4">
-            {EXPERIENCE_TIMELINE.map((e) => (
+            {sortExperience(EXPERIENCE_TIMELINE).map((e) => (
               <li key={e.company} className="rounded-2xl border border-slate-200 bg-white p-5">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="font-bold text-slate-950">

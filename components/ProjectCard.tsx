@@ -3,6 +3,8 @@
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { ExternalLink, Code2, ArrowUpRight, Star } from 'lucide-react'
+import ProjectPlaceholder from '@/components/ProjectPlaceholder'
+import { isRealUrl } from '@/lib/site'
 
 interface ProjectCardProps {
   title: string
@@ -17,6 +19,7 @@ interface ProjectCardProps {
   githubUrl?: string
   link?: string
   codeLink?: string
+  imageAlt?: string
 }
 
 export default function ProjectCard({
@@ -32,9 +35,11 @@ export default function ProjectCard({
   githubUrl,
   link,
   codeLink,
+  imageAlt,
 }: ProjectCardProps) {
-  const demoUrl = liveDemoUrl || link
-  const repoUrl = githubUrl || codeLink
+  const demoUrl = [liveDemoUrl, link].find(isRealUrl)
+  // The Code button only appears when a real code URL is set.
+  const repoUrl = [githubUrl, codeLink].find(isRealUrl)
   const displayTechs = technologies.slice(0, 4)
   const extra = technologies.length - 4
 
@@ -47,14 +52,16 @@ export default function ProjectCard({
       {/* Image */}
       <div className="relative aspect-video overflow-hidden bg-slate-100">
         {image ? (
-          <div
-            className="h-full w-full bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-110"
-            style={{ backgroundImage: `url(${image})` }}
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={image}
+            alt={imageAlt || title}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
           />
         ) : (
-          <div className="flex h-full items-center justify-center bg-gradient-to-br from-slate-50 to-slate-200">
-            <span className="text-5xl font-black text-slate-300 transition-transform duration-500 group-hover:scale-110">{title.charAt(0)}</span>
-          </div>
+          <ProjectPlaceholder title={title} tags={technologies} />
         )}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">

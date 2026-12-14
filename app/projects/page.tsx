@@ -1,21 +1,26 @@
-'use client'
-
-import { useEffect, useState } from 'react'
-import axios from 'axios'
 import Link from 'next/link'
-import {
-  ArrowRight,
-  BadgeCheck,
-  Briefcase,
-  Clock,
-  Layers,
-  MessageCircle,
-  Users,
-} from 'lucide-react'
-import ProjectCard from '@/components/ProjectCard'
-import { PROJECT_LIST } from '@/lib/constants'
-import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal'
+import type { Metadata } from 'next'
+import { ArrowRight, BadgeCheck, Briefcase, Clock, MessageCircle, Users } from 'lucide-react'
+import ProjectsExplorer from '@/components/projects/ProjectsExplorer'
+import { getProjects } from '@/lib/data'
+import { SITE_NAME, SITE_URL } from '@/lib/constants'
 
+// Server component: the project list is rendered into the initial HTML.
+export const revalidate = 300
+
+export const metadata: Metadata = {
+  title: `Projects | ${SITE_NAME}`,
+  description:
+    'Case studies of web applications built by Md Shafiqul Islam — Garments & Apparel ERP, merchandising, LMS, eCommerce and business dashboards with Laravel, Next.js and MERN.',
+  alternates: { canonical: '/projects' },
+  openGraph: {
+    title: `Projects | ${SITE_NAME}`,
+    description: 'Case studies of web applications built by Md Shafiqul Islam.',
+    url: '/projects',
+    type: 'website',
+  },
+  twitter: { card: 'summary_large_image', title: `Projects | ${SITE_NAME}` },
+}
 
 const TRUST_ITEMS = [
   { icon: <Briefcase className="h-4 w-4" />,   label: '100+ Projects Delivered' },
@@ -24,57 +29,28 @@ const TRUST_ITEMS = [
   { icon: <BadgeCheck className="h-4 w-4" />,  label: '5+ Years Experience'      },
 ]
 
-function CardSkeleton() {
-  return (
-    <div className="animate-pulse overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm">
-      <div className="aspect-video bg-slate-100" />
-      <div className="space-y-3 p-5">
-        <div className="h-4 w-3/4 rounded bg-slate-100" />
-        <div className="h-3 w-full rounded bg-slate-100" />
-        <div className="h-3 w-4/5 rounded bg-slate-100" />
-        <div className="mt-4 flex gap-2">
-          <div className="h-5 w-16 rounded-full bg-slate-100" />
-          <div className="h-5 w-20 rounded-full bg-slate-100" />
-          <div className="h-5 w-14 rounded-full bg-slate-100" />
-        </div>
-      </div>
-    </div>
-  )
-}
+export default async function ProjectsPage() {
+  const projects = await getProjects()
 
-export default function ProjectsPage() {
-  const [projects, setProjects] = useState<any[]>([])
-  const [activeCategory, setActiveCategory] = useState('All')
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    const load = async () => {
-      try {
-        const { data } = await axios.get('/api/projects')
-        if (data.success && Array.isArray(data.data) && data.data.length > 0) {
-          setProjects(data.data)
-        } else {
-          setProjects(PROJECT_LIST as any[])
-        }
-      } catch {
-        setProjects(PROJECT_LIST as any[])
-      } finally {
-        setLoading(false)
-      }
-    }
-    load()
-  }, [])
-
-  // Only show category tabs that actually have projects (e.g. Garments ERP, LMS…)
-  const categories = ['All', ...Array.from(new Set(projects.map((p) => p.category).filter(Boolean)))]
-
-  const filtered =
-    activeCategory === 'All'
-      ? projects
-      : projects.filter((p) => p.category === activeCategory)
+  const itemList = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Projects & Case Studies',
+    url: `${SITE_URL}/projects`,
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: projects.map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: `${SITE_URL}/projects/${p.slug}`,
+        name: p.title,
+      })),
+    },
+  }
 
   return (
     <div className="min-h-screen bg-[#F8FAFC]">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemList) }} />
 
       {/* ═══════════════════════════════════════
           HERO
@@ -84,7 +60,7 @@ export default function ProjectsPage() {
         <div className="pointer-events-none absolute -right-24 bottom-0 h-[380px] w-[380px] rounded-full bg-cyan-500/15 blur-3xl" />
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:48px_48px]" />
         <div className="container-custom relative z-10 py-16 lg:py-24">
-          <Reveal variant="blur-rise" className="mx-auto max-w-3xl text-center">
+          <div className="mx-auto max-w-3xl text-center">
             <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-teal-400/40 bg-teal-400/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-teal-300">
               <BadgeCheck className="h-3.5 w-3.5" /> Selected Work
             </span>
@@ -104,10 +80,10 @@ export default function ProjectsPage() {
                 View Services
               </Link>
             </div>
-          </Reveal>
+          </div>
 
           {/* Trust bar */}
-          <Reveal variant="fade" delay={0.15} className="mt-12 flex flex-wrap justify-center gap-x-8 gap-y-3">
+          <div className="mt-12 flex flex-wrap justify-center gap-x-8 gap-y-3">
             {TRUST_ITEMS.map((item) => (
               <span
                 key={item.label}
@@ -117,7 +93,7 @@ export default function ProjectsPage() {
                 {item.label}
               </span>
             ))}
-          </Reveal>
+          </div>
         </div>
       </section>
 
@@ -127,7 +103,7 @@ export default function ProjectsPage() {
       <section className="container-custom py-14 lg:py-16">
 
         {/* Section heading */}
-        <Reveal variant="rise" className="mb-8">
+        <div className="mb-8">
           <span className="mb-2 inline-block text-xs font-bold uppercase tracking-widest text-teal-600">
             My Work
           </span>
@@ -138,69 +114,9 @@ export default function ProjectsPage() {
             Browse by category or explore everything — each project is available for
             customization, demo, or purchase.
           </p>
-        </Reveal>
-
-        {/* Category tabs */}
-        <div className="no-scrollbar mb-8 overflow-x-auto">
-          <div className="flex gap-2 pb-1">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`flex-shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition ${
-                  activeCategory === cat
-                    ? 'bg-teal-600 text-white shadow-sm'
-                    : 'border border-slate-200 bg-white text-slate-600 hover:border-teal-300 hover:text-teal-600'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
         </div>
 
-        {/* Grid */}
-        {loading ? (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {[1, 2, 3, 4, 5, 6].map((i) => (
-              <CardSkeleton key={i} />
-            ))}
-          </div>
-        ) : filtered.length === 0 ? (
-          <div className="flex flex-col items-center gap-4 py-24 text-center">
-            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-slate-100">
-              <Layers className="h-6 w-6 text-slate-400" />
-            </div>
-            <p className="text-sm font-semibold text-slate-600">
-              No projects in this category yet.
-            </p>
-            <button
-              onClick={() => setActiveCategory('All')}
-              className="rounded-full border border-teal-200 bg-teal-50 px-5 py-2 text-sm font-bold text-teal-700 transition hover:bg-teal-100"
-            >
-              View all projects
-            </button>
-          </div>
-        ) : (
-          <Stagger key={activeCategory} className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3" stagger={0.07} amount={0.05}>
-            {filtered.map((project: any, i: number) => (
-              <StaggerItem key={project.slug || project._id || i} as="div" variant="rise" className="h-full">
-                <ProjectCard
-                  title={project.title}
-                  description={project.description}
-                  shortDescription={project.shortDescription}
-                  technologies={project.technologies}
-                  slug={project.slug}
-                  image={project.screenshots?.[0] || project.image}
-                  category={project.category}
-                  featured={project.featured}
-                  liveDemoUrl={project.liveDemoUrl || project.link}
-                  githubUrl={project.githubUrl || project.codeLink}
-                />
-              </StaggerItem>
-            ))}
-          </Stagger>
-        )}
+        <ProjectsExplorer projects={projects} />
       </section>
 
       {/* ═══════════════════════════════════════

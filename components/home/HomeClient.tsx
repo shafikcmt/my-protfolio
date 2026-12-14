@@ -582,7 +582,7 @@ export default function HomeClient({
                       {project.title}
                     </h3>
                     <div className="mt-2.5 flex flex-wrap gap-1">
-                      {project.technologies?.slice(0, 2).map((t) => (
+                      {project.technologies?.slice(0, 2).map((t: string) => (
                         <span key={t} className="rounded-full bg-slate-50 px-2 py-0.5 text-[10px] font-bold text-slate-500 ring-1 ring-slate-200">
                           {t}
                         </span>

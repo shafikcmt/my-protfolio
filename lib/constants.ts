@@ -76,6 +76,8 @@ export const SKILL_SECTIONS = [
   },
 ]
 
+// TODO (owner): the timeline stops at 2023 — add newer entries here (order does not matter,
+// they are sorted newest-first automatically). Not added automatically to avoid inventing facts.
 export const EXPERIENCE_TIMELINE = [
   {
     company: 'AKR Technology & DCrowd IT Ltd',
