@@ -40,7 +40,9 @@ export interface PublicSettings {
  * when filled in, replaces all of them so the whole site says the same thing.
  */
 export const PRICING_DEFAULTS = {
-  services: 'From $900 to $1200',
+  // The "From $900 to $1200" wording is not in the code: it comes from each service's
+  // starting-price text in the database. Services therefore have no code default.
+  services: '',
   contact: 'Most custom web apps start from $800. Different budget? Choose “Type my own” — I’ll suggest the best option for it.',
   home: 'No fixed price.',
   project: 'No fixed price — send an enquiry with your requirements and get a response within 24 hours.',

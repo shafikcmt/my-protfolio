@@ -7,8 +7,10 @@ interface ServiceCardProps {
   price?: number
   startingPrice?: string
   duration?: string
-  technologies: string[]
+  technologies?: string[]
   slug: string
+  /** Hide the per-service price (used when one site-wide pricing message is set). */
+  hidePrice?: boolean
   icon?: React.ReactNode
   accent?: string
 }
@@ -19,8 +21,9 @@ export default function ServiceCard({
   price,
   startingPrice,
   duration,
-  technologies,
+  technologies = [],
   slug,
+  hidePrice = false,
   icon,
   accent = 'bg-teal-50 text-teal-600',
 }: ServiceCardProps) {
@@ -37,7 +40,7 @@ export default function ServiceCard({
             <span className="text-lg">✦</span>
           </div>
         )}
-        {(price !== undefined || startingPrice) && (
+        {!hidePrice && (price !== undefined || startingPrice) && (
           <div className="rounded-xl border border-slate-100 bg-slate-50 px-3 py-2 text-right">
             <p className="text-[10px] font-semibold uppercase tracking-widest text-slate-400">
               From

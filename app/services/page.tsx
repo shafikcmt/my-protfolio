@@ -19,7 +19,8 @@ import {
   Zap,
 } from 'lucide-react'
 import ServiceCard from '@/components/ServiceCard'
-import { SERVICE_LIST, WHATSAPP_URL } from '@/lib/constants'
+import { WHATSAPP_URL, SITE_URL } from '@/lib/constants'
+import { getServices, getSiteSettings } from '@/lib/data'
 import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal'
 
 // ─── Map a lucide icon + accent color to each service slug ────────────────────
@@ -100,15 +101,37 @@ const WHY_ITEMS = [
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
+export const revalidate = 300
+
 export const metadata = {
   title: 'Services — Md Shafiqul Islam',
   description:
     'Web development services including Laravel, Next.js, MERN Stack, LMS platforms, dashboards, and more.',
+  alternates: { canonical: '/services' },
+  openGraph: {
+    title: 'Services — Md Shafiqul Islam',
+    description: 'Web development services including Laravel, Next.js, MERN Stack, LMS platforms, dashboards, and more.',
+    url: '/services',
+    type: 'website' as const,
+  },
 }
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const [services, settings] = await Promise.all([getServices(), getSiteSettings()])
+  const pricingMessage: string = settings.pricingMessage ? String(settings.pricingMessage).trim() : ''
+  const itemList = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: services.map((svc, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: `${SITE_URL}/services/${svc.slug}`,
+      name: svc.title,
+    })),
+  }
   return (
     <div className="min-h-screen bg-[#F8FAFC]">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemList) }} />
 
       {/* ═══════════════════════════════════════
           HERO
@@ -169,13 +192,26 @@ export default function ServicesPage() {
           </p>
         </Reveal>
 
+        {pricingMessage && (
+          <p className="mb-8 max-w-xl rounded-xl border border-teal-100 bg-teal-50 px-4 py-3 text-sm font-semibold text-teal-800">
+            {pricingMessage}
+          </p>
+        )}
+
         <Stagger className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" stagger={0.08}>
-          {SERVICE_LIST.map((service) => {
+          {services.map((service) => {
             const meta = SERVICE_META[service.slug] ?? DEFAULT_META
             return (
               <StaggerItem key={service.slug} as="div" variant="rise" className="h-full">
                 <ServiceCard
-                  {...service}
+                  title={service.title}
+                  description={service.description}
+                  slug={service.slug}
+                  price={service.price}
+                  startingPrice={service.startingPrice}
+                  duration={service.duration}
+                  technologies={service.technologies || []}
+                  hidePrice={Boolean(pricingMessage)}
                   icon={meta.icon}
                   accent={meta.accent}
                 />
