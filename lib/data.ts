@@ -159,3 +159,11 @@ export async function getCourseStubs(): Promise<{ slug: string; updatedAt?: stri
     )
   }, [])
 }
+
+export async function getSettingsUpdatedAt(): Promise<string | undefined> {
+  return withDb<string | undefined>(async () => {
+    const { default: Setting } = await import('@/models/Setting')
+    const row: any = await Setting.findOne({ key: 'site' }).select('updatedAt').lean()
+    return row?.updatedAt ? new Date(row.updatedAt).toISOString() : undefined
+  }, undefined)
+}

@@ -1,36 +1,75 @@
 import type { MetadataRoute } from 'next'
-import { connectDB } from '@/lib/db'
-import Project from '@/models/Project'
-import Blog from '@/models/Blog'
-import { PROJECT_LIST, SITE_URL } from '@/lib/constants'
+import { SITE_URL } from '@/lib/constants'
+import { getCourseStubs, getProjects, getPublishedBlogs, getServices, getSettingsUpdatedAt } from '@/lib/data'
 
 export const revalidate = 3600
 
-const STATIC_PATHS = ['', '/about', '/projects', '/services', '/courses', '/blog', '/hire', '/contact', '/book-consultation']
+type Entry = MetadataRoute.Sitemap[number]
 
+const toDate = (value?: string | Date) => {
+  if (!value) return undefined
+  const d = new Date(value)
+  return Number.isNaN(d.getTime()) ? undefined : d
+}
+const latest = (dates: (Date | undefined)[]) => {
+  const valid = dates.filter(Boolean) as Date[]
+  return valid.length ? new Date(Math.max(...valid.map((d) => d.getTime()))) : undefined
+}
+
+/**
+ * Every public page. lastmod comes from the record's updatedAt; list pages use the newest
+ * record they show; pages with no database record (about, hire, contact, book-consultation)
+ * use the last time the site settings were saved, and no lastmod when that is unknown.
+ */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const entries: MetadataRoute.Sitemap = STATIC_PATHS.map((path) => ({
-    url: `${SITE_URL}${path}`,
-    changeFrequency: 'weekly',
-    priority: path === '' ? 1 : path === '/projects' || path === '/hire' ? 0.9 : 0.7,
-  }))
+  const [projects, services, blogs, courses, settingsUpdatedAt] = await Promise.all([
+    getProjects(),
+    getServices(),
+    getPublishedBlogs(),
+    getCourseStubs(),
+    getSettingsUpdatedAt(),
+  ])
 
-  let projects: { slug: string; updatedAt?: Date }[] = []
-  let blogs: { slug: string; updatedAt?: Date }[] = []
-  try {
-    await connectDB()
-    projects = await Project.find({ status: 'published' }).select('slug updatedAt').lean()
-    blogs = await Blog.find({ published: true }).select('slug updatedAt').lean()
-  } catch (error) {
-    console.error('Sitemap fetch error:', error)
-  }
-  if (!projects.length) projects = PROJECT_LIST.map((p) => ({ slug: p.slug }))
+  const projectDates = projects.map((p) => toDate(p.updatedAt))
+  const serviceDates = services.map((s) => toDate(s.updatedAt))
+  const blogDates = blogs.map((b) => toDate(b.updatedAt))
+  const courseDates = courses.map((c) => toDate(c.updatedAt))
+  const siteDate = toDate(settingsUpdatedAt)
 
-  projects.forEach((p) =>
-    entries.push({ url: `${SITE_URL}/projects/${p.slug}`, lastModified: p.updatedAt, changeFrequency: 'monthly', priority: 0.8 })
-  )
-  blogs.forEach((b) =>
-    entries.push({ url: `${SITE_URL}/blog/${b.slug}`, lastModified: b.updatedAt, changeFrequency: 'monthly', priority: 0.6 })
-  )
+  const entries: Entry[] = [
+    { url: SITE_URL, lastModified: latest([...projectDates, ...serviceDates, siteDate]), changeFrequency: 'weekly', priority: 1 },
+    { url: `${SITE_URL}/about`, lastModified: siteDate, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${SITE_URL}/services`, lastModified: latest(serviceDates), changeFrequency: 'weekly', priority: 0.9 },
+    ...services.map((s): Entry => ({
+      url: `${SITE_URL}/services/${s.slug}`,
+      lastModified: toDate(s.updatedAt),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    })),
+    { url: `${SITE_URL}/projects`, lastModified: latest(projectDates), changeFrequency: 'weekly', priority: 0.9 },
+    ...projects.map((p): Entry => ({
+      url: `${SITE_URL}/projects/${p.slug}`,
+      lastModified: toDate(p.updatedAt),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    })),
+    { url: `${SITE_URL}/courses`, lastModified: latest(courseDates), changeFrequency: 'weekly', priority: 0.7 },
+    ...courses.map((c): Entry => ({
+      url: `${SITE_URL}/courses/${c.slug}`,
+      lastModified: toDate(c.updatedAt),
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    })),
+    { url: `${SITE_URL}/blog`, lastModified: latest(blogDates), changeFrequency: 'weekly', priority: 0.6 },
+    ...blogs.map((b): Entry => ({
+      url: `${SITE_URL}/blog/${b.slug}`,
+      lastModified: toDate(b.updatedAt),
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    })),
+    { url: `${SITE_URL}/hire`, lastModified: siteDate, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${SITE_URL}/contact`, lastModified: siteDate, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${SITE_URL}/book-consultation`, lastModified: siteDate, changeFrequency: 'monthly', priority: 0.7 },
+  ]
   return entries
 }

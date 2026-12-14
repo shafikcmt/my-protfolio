@@ -22,6 +22,14 @@ export const metadata: Metadata = {
   description:
     'Hire Md Shafiqul Islam, a remote Full Stack Developer (Laravel, Next.js, MERN) with Garments & Apparel ERP experience. Available for full-time, contract and fixed-price projects.',
   alternates: { canonical: '/hire' },
+  openGraph: {
+    title: `Hire Me — Remote Full Stack Developer | ${SITE_NAME}`,
+    description:
+      'Hire Md Shafiqul Islam, a remote Full Stack Developer (Laravel, Next.js, MERN) with Garments & Apparel ERP experience.',
+    url: '/hire',
+    type: 'website',
+  },
+  twitter: { card: 'summary_large_image', title: `Hire Me — Remote Full Stack Developer | ${SITE_NAME}` },
 }
 
 const jsonLd = {

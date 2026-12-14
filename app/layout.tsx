@@ -20,7 +20,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     siteName: AUTHOR_NAME,
-    url: SITE_URL,
     locale: 'en_US',
     title: 'Md Shafiqul Islam | Full Stack Developer — Garments ERP & Web Apps',
     description:

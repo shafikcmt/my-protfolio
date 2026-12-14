@@ -38,6 +38,15 @@ export const metadata = {
   title: 'About — Md Shafiqul Islam',
   description:
     'Full Stack Web Developer & Technical Trainer with 5+ years of experience in Laravel, React, Next.js. Learn about my journey, skills, and services.',
+  alternates: { canonical: '/about' },
+  openGraph: {
+    title: 'About — Md Shafiqul Islam',
+    description:
+      'Full Stack Web Developer & Technical Trainer with 5+ years of experience in Laravel, React, Next.js. Learn about my journey, skills, and services.',
+    url: '/about',
+    type: 'website' as const,
+  },
+  twitter: { card: 'summary_large_image' as const, title: 'About — Md Shafiqul Islam' },
 }
 
 // ─── Skill group icon map ──────────────────────────────────────────────────────
