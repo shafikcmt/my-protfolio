@@ -7,7 +7,7 @@ export async function GET(request: NextRequest) {
     await connectDB()
     const url = new URL(request.url)
     const slug = url.searchParams.get('slug')
-    const filter: any = {}
+    const filter: any = { published: { $ne: false } } // drafts stay hidden
     if (slug) {
       filter.slug = slug
     }

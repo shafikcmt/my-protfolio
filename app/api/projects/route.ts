@@ -31,7 +31,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ success: true, data: project })
     }
 
-    const projects = await Project.find({ status: 'published' }).sort({ featured: -1, createdAt: -1 })
+    const projects = await Project.find({ status: 'published' }).sort({ sortOrder: 1, featured: -1, createdAt: -1 })
     return NextResponse.json({ success: true, data: projects })
   } catch (error: any) {
     console.error('Public project fetch error:', error)

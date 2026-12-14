@@ -54,6 +54,27 @@ const resourceMap: Record<string, ResourceConfig> = {
   },
 }
 
+
+/** Refresh the cached public pages that depend on an admin resource. */
+function revalidatePublic(resource: string, slug?: string) {
+  if (resource === 'projects') {
+    revalidatePath('/')
+    revalidatePath('/projects')
+    revalidatePath('/hire')
+    revalidatePath('/sitemap.xml')
+    if (slug) revalidatePath(`/projects/${slug}`)
+  }
+  if (resource === 'services') {
+    revalidatePath('/services')
+    revalidatePath('/sitemap.xml')
+    if (slug) revalidatePath(`/services/${slug}`)
+  }
+  if (resource === 'blogs') {
+    revalidatePath('/', 'layout') // the Blog nav link depends on published posts
+    revalidatePath('/sitemap.xml')
+  }
+}
+
 function getConfig(resource: string) {
   return resourceMap[resource]
 }
@@ -187,10 +208,7 @@ export async function POST(
     const item = await config.model.create(payload)
     const saved = await findById(config, item._id)
 
-    if (resource === 'projects') {
-      revalidatePath('/')
-      revalidatePath('/projects')
-    }
+    revalidatePublic(resource, (saved as any)?.slug)
 
     return NextResponse.json(
       { success: true, message: `${config.entityName} created successfully`, data: toSafeObject(saved) },
@@ -244,12 +262,7 @@ export async function PUT(
     await item.save()
     const updated = await findById(config, item._id)
 
-    if (resource === 'projects') {
-      revalidatePath('/')
-      revalidatePath('/projects')
-      const slug = (updated as any)?.slug
-      if (slug) revalidatePath(`/projects/${slug}`)
-    }
+    revalidatePublic(resource, (updated as any)?.slug)
 
     return NextResponse.json({
       success: true,
@@ -292,10 +305,7 @@ export async function DELETE(
       return NextResponse.json({ success: false, message: `${config.entityName} not found` }, { status: 404 })
     }
 
-    if (resource === 'projects') {
-      revalidatePath('/')
-      revalidatePath('/projects')
-    }
+    revalidatePublic(resource, (item as any)?.slug)
 
     return NextResponse.json({ success: true, message: `${config.entityName} deleted successfully` })
   } catch (error: any) {

@@ -20,7 +20,13 @@ export const projectSections: AdminSectionConfig[] = [
   { title: 'Media', description: 'Upload screenshots and a demo video, or paste links. The first screenshot is used as the cover.' },
   { title: 'Case Study', description: 'What the client needed, what you built and the result — this is what recruiters and clients read.' },
   { title: 'Features & Tech Stack', description: 'Group features by module with ## headings — each heading becomes its own card on the project page.' },
-  { title: 'Links' },
+  { title: 'Links', description: 'Leave a URL empty and its button is hidden on the site (e.g. no Code button when there is no public repository).' },
+  { title: 'SEO & Hero', description: 'Search-engine title/description, the H1 and the sub-heading at the top of the project page, plus four highlights.' },
+  { title: 'About', description: 'The "About" block on the project page.' },
+  { title: 'Feature Cards & Benefits', description: 'Cards shown under "Features" and "Benefits".' },
+  { title: 'Technical Architecture', description: 'Shown to technical readers: intro, stack, bullets, implementation notes and a disclaimer.' },
+  { title: 'Gallery', description: 'Every image needs its own descriptive alt text and a label saying whether it is a real screenshot or an illustration.' },
+  { title: 'FAQ & Customization CTA', description: 'FAQ answers are always in the page HTML (good for search). The CTA closes the page.' },
 ]
 
 export const projectFields: AdminFieldConfig[] = [
@@ -55,8 +61,44 @@ export const projectFields: AdminFieldConfig[] = [
     ],
   },
 
-  { name: 'liveDemoUrl', label: 'Live Demo URL', type: 'url', section: 'Links' },
-  { name: 'githubUrl', label: 'GitHub URL', type: 'url', section: 'Links' },
+  { name: 'liveDemoUrl', label: 'Live Demo URL (optional)', type: 'url', section: 'Links' },
+  { name: 'githubUrl', label: 'Code URL (optional)', type: 'url', helpText: 'Public repository only. Empty = no Code button.', section: 'Links' },
+  { name: 'demoOnRequest', label: 'Demo on request', type: 'checkbox', placeholder: 'Visitors request a demo instead of opening a public one', section: 'Links' },
+  { name: 'privateRepo', label: 'Private repository', type: 'checkbox', placeholder: 'Never show a Code button for this project', section: 'Links' },
+
+  { name: 'seoTitle', label: 'SEO Meta Title', type: 'text', helpText: 'About 50–60 characters.', section: 'SEO & Hero' },
+  { name: 'seoDescription', label: 'SEO Meta Description', type: 'textarea', rows: 3, helpText: 'About 140–160 characters.', section: 'SEO & Hero' },
+  { name: 'seoKeywords', label: 'SEO Keywords', type: 'array', rows: 3, section: 'SEO & Hero' },
+  { name: 'heroTitle', label: 'H1 (page heading)', type: 'text', helpText: 'Leave empty to use the project title.', section: 'SEO & Hero' },
+  { name: 'subtitle', label: 'Subtitle', type: 'textarea', rows: 3, section: 'SEO & Hero' },
+  { name: 'highlights', label: 'Highlights (4)', type: 'records', recordKeys: ['title', 'text'], rows: 5, helpText: 'One per line: Title | one-line description', placeholder: 'Real-time dashboards | See output as it happens', section: 'SEO & Hero' },
+
+  { name: 'aboutEyebrow', label: 'About — small label', type: 'text', placeholder: 'About this project', section: 'About' },
+  { name: 'aboutHeading', label: 'About — heading', type: 'text', section: 'About' },
+  { name: 'aboutParagraphs', label: 'About — paragraphs', type: 'array', rows: 8, helpText: 'One paragraph per line (press Enter between paragraphs).', section: 'About' },
+
+  { name: 'featuresEyebrow', label: 'Features — small label', type: 'text', placeholder: 'Features', section: 'Feature Cards & Benefits' },
+  { name: 'featuresHeading', label: 'Features — heading', type: 'text', section: 'Feature Cards & Benefits' },
+  { name: 'featureCards', label: 'Feature cards', type: 'records', recordKeys: ['title', 'description'], rows: 8, helpText: 'One per line: Title | description', section: 'Feature Cards & Benefits' },
+  { name: 'benefitsHeading', label: 'Benefits — heading', type: 'text', section: 'Feature Cards & Benefits' },
+  { name: 'benefits', label: 'Benefits', type: 'records', recordKeys: ['title', 'text'], rows: 6, helpText: 'One per line: Title | description', section: 'Feature Cards & Benefits' },
+
+  { name: 'archIntro', label: 'Architecture — intro', type: 'textarea', rows: 3, section: 'Technical Architecture' },
+  { name: 'archStack', label: 'Architecture — tech tags', type: 'array', rows: 3, helpText: 'Comma separated or one per line.', section: 'Technical Architecture' },
+  { name: 'archBullets', label: 'Architecture — bullets', type: 'array', rows: 6, section: 'Technical Architecture' },
+  { name: 'archNotes', label: 'Architecture — implementation notes', type: 'array', rows: 5, helpText: 'One paragraph per line.', section: 'Technical Architecture' },
+  { name: 'archDisclaimer', label: 'Architecture — disclaimer', type: 'textarea', rows: 3, section: 'Technical Architecture' },
+
+  { name: 'imageAlt', label: 'Cover image alt text', type: 'text', helpText: 'Describe what the cover shows. Used on cards, the project page and social previews.', section: 'Gallery' },
+  { name: 'gallery', label: 'Gallery images', type: 'records', recordKeys: ['url', 'alt', 'kind'], rows: 8, helpText: 'One image per line: image URL | descriptive alt text | illustration OR screenshot. Upload files in "Media" above and paste their URLs here.', placeholder: 'https://…/dashboard.png | Hourly production dashboard showing target vs actual by line | screenshot', section: 'Gallery' },
+  { name: 'galleryNotice', label: 'Gallery notice (optional)', type: 'textarea', rows: 2, helpText: 'Example: "Conceptual illustrations, not real screenshots."', section: 'Gallery' },
+  { name: 'videoHeading', label: 'Video heading (optional)', type: 'text', section: 'Gallery' },
+  { name: 'videoCaption', label: 'Video caption (optional)', type: 'text', section: 'Gallery' },
+
+  { name: 'faq', label: 'FAQ', type: 'records', recordKeys: ['question', 'answer'], rows: 10, helpText: 'One per line: Question | Answer', section: 'FAQ & Customization CTA' },
+  { name: 'ctaHeading', label: 'Customization CTA — heading', type: 'text', section: 'FAQ & Customization CTA' },
+  { name: 'ctaText', label: 'Customization CTA — text', type: 'textarea', rows: 3, section: 'FAQ & Customization CTA' },
+  { name: 'ctaButton', label: 'Customization CTA — button label', type: 'text', placeholder: 'Request a Custom Quotation', section: 'FAQ & Customization CTA' },
 
   { name: 'status', label: 'Status', type: 'select', side: true, options: [
     { label: 'Draft', value: 'draft' },
@@ -64,7 +106,9 @@ export const projectFields: AdminFieldConfig[] = [
     { label: 'Archived', value: 'archived' },
   ] },
   { name: 'category', label: 'Category', type: 'select', side: true, options: projectCategoryOptions },
-  { name: 'featured', label: 'Featured Project', type: 'checkbox', placeholder: 'Show this project as featured', side: true },
+  { name: 'featured', label: 'Featured Project', type: 'checkbox', placeholder: 'Show on the homepage, Hire page and first on /projects', side: true },
+  { name: 'sortOrder', label: 'Sort order', type: 'number', helpText: 'Lower numbers come first (homepage, /projects, Hire page).', side: true },
+  { name: 'badges', label: 'Badges', type: 'array', rows: 3, helpText: 'One per line: Featured, Available, In Development, Client Project', side: true },
 ]
 
 export const serviceFields: AdminFieldConfig[] = [
@@ -72,10 +116,21 @@ export const serviceFields: AdminFieldConfig[] = [
   { name: 'slug', label: 'Slug', type: 'text', required: true },
   { name: 'description', label: 'Description', type: 'textarea', required: true, rows: 6 },
   { name: 'icon', label: 'Icon Name or URL', type: 'text' },
-  { name: 'startingPrice', label: 'Starting Price Text', type: 'text', placeholder: 'Starting from $299' },
+  { name: 'startingPrice', label: 'Typical price (text)', type: 'text', placeholder: 'Starting from $299', helpText: 'Optional. Leave empty to hide the price.' },
   { name: 'price', label: 'Numeric Price', type: 'number' },
-  { name: 'duration', label: 'Estimated Duration', type: 'text', placeholder: '7-14 days' },
-  { name: 'features', label: 'Service Features', type: 'array' },
+  { name: 'duration', label: 'Typical timeline', type: 'text', placeholder: '7-14 days', helpText: 'Optional.' },
+  { name: 'features', label: 'Key features', type: 'array', rows: 6 },
+  { name: 'technologies', label: 'Technologies', type: 'array', rows: 2 },
+  { name: 'audience', label: 'Who it is for', type: 'textarea', rows: 3 },
+  { name: 'problem', label: 'The problem it solves', type: 'textarea', rows: 4 },
+  { name: 'process', label: 'Work process', type: 'records', recordKeys: ['title', 'text'], rows: 5, helpText: 'One step per line: Step title | description. Empty = default process.' },
+  { name: 'relatedProjects', label: 'Related projects (slugs)', type: 'array', rows: 3, helpText: 'Project slugs, 2–3 of them. Shown as links on the service page.' },
+  { name: 'faqs', label: 'FAQs (4–6)', type: 'records', recordKeys: ['question', 'answer'], rows: 8, helpText: 'One per line: Question | Answer' },
+  { name: 'ctaText', label: 'Call-to-action text', type: 'textarea', rows: 2 },
+  { name: 'seoTitle', label: 'SEO Meta Title', type: 'text' },
+  { name: 'seoDescription', label: 'SEO Meta Description', type: 'textarea', rows: 3 },
+  { name: 'sortOrder', label: 'Sort order', type: 'number', side: true, helpText: 'Lower numbers come first.' },
+  { name: 'published', label: 'Published', type: 'checkbox', placeholder: 'Untick to keep this service as a hidden draft', side: true },
 ]
 
 export const courseFields: AdminFieldConfig[] = [

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { revalidatePath } from 'next/cache'
 import { connectDB } from '@/lib/db'
 import { withAdminAuth } from '@/lib/crud'
 import Setting from '@/models/Setting'
@@ -87,6 +88,9 @@ export async function PUT(request: NextRequest) {
       },
       { upsert: true, new: true, setDefaultsOnInsert: true }
     )
+
+    // Footer links, pricing message etc. are rendered on every page.
+    revalidatePath('/', 'layout')
 
     const data = await getSiteSettings()
     return NextResponse.json({ success: true, message: 'Settings updated successfully', data })

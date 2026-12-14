@@ -53,6 +53,7 @@ export const adminResourceConfigs: Record<string, AdminResourceConfig> = {
       { key: 'category', label: 'Category', type: 'badge' },
       { key: 'status', label: 'Status', type: 'badge' },
       { key: 'featured', label: 'Featured', type: 'boolean' },
+      { key: 'sortOrder', label: 'Order' },
       { key: 'technologies', label: 'Technologies', type: 'array' },
       { key: 'createdAt', label: 'Created', type: 'date' },
     ],
@@ -66,6 +67,7 @@ export const adminResourceConfigs: Record<string, AdminResourceConfig> = {
     fields: serviceFields,
     columns: [
       { key: 'title', label: 'Title' },
+      { key: 'published', label: 'Published', type: 'boolean' },
       { key: 'startingPrice', label: 'Starting Price' },
       { key: 'duration', label: 'Duration' },
       { key: 'features', label: 'Features', type: 'array' },

@@ -22,6 +22,7 @@ const ServiceSchema = new mongoose.Schema(
     startingPrice: String,
     duration: String,
     features: [String],
+    technologies: [String],
 
     // ── Optional landing-page fields (all may be empty) ──────────────────────
     /** Draft services are hidden everywhere (pages, sitemap, lists). Missing = published. */

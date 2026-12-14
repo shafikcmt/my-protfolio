@@ -21,6 +21,7 @@ export type AdminFieldType =
   | 'image'
   | 'gallery'
   | 'video'
+  | 'records'
 
 export interface AdminFieldOption {
   label: string
@@ -35,6 +36,11 @@ export interface AdminFieldConfig {
   placeholder?: string
   helpText?: string
   rows?: number
+  /**
+   * records fields only: one item per line, columns separated by " | " in this order
+   * (the last column may itself contain " | "). Saved as an array of objects.
+   */
+  recordKeys?: string[]
   options?: AdminFieldOption[]
   /** Groups fields into titled cards. Fields without a section go under "Details". */
   section?: string
@@ -88,6 +94,14 @@ function normalizeIncomingValue(field: AdminFieldConfig, value: any) {
     return field.type === 'checkbox' ? false : ''
   }
 
+  if (field.type === 'records') {
+    const keys = field.recordKeys || []
+    if (!Array.isArray(value)) return ''
+    return value
+      .map((row: Record<string, any>) => keys.map((k) => String(row?.[k] ?? '').replace(/\n/g, ' ')).join(' | ').replace(/( \| )+$/, ''))
+      .join('\n')
+  }
+
   if (field.type === 'array' || field.type === 'gallery') {
     return Array.isArray(value) ? value.join('\n') : String(value)
   }
@@ -127,6 +141,22 @@ function readItemValue(field: AdminFieldConfig, item: Record<string, any>) {
 }
 
 function normalizeOutgoingValue(field: AdminFieldConfig, value: any) {
+  if (field.type === 'records') {
+    const keys = field.recordKeys || []
+    return String(value || '')
+      .split(/\n+/)
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .map((line) => {
+        const parts = line.split(/\s\|\s/).map((p) => p.trim())
+        const row: Record<string, string> = {}
+        keys.forEach((k, i) => {
+          row[k] = i === keys.length - 1 ? parts.slice(i).join(' | ') : parts[i] || ''
+        })
+        return row
+      })
+  }
+
   if (field.type === 'array' || field.type === 'gallery') {
     if (!value) return []
     return splitList(value)
@@ -268,7 +298,7 @@ export default function AdminCrudForm({
       )
     }
 
-    if (field.type === 'textarea' || field.type === 'array') {
+    if (field.type === 'textarea' || field.type === 'array' || field.type === 'records') {
       return (
         <textarea
           id={field.name}
@@ -364,7 +394,7 @@ export default function AdminCrudForm({
     const wide =
       inSidebar ||
       field.wide ||
-      ['textarea', 'array', 'image', 'gallery', 'video'].includes(field.type) ||
+      ['textarea', 'array', 'records', 'image', 'gallery', 'video'].includes(field.type) ||
       field.name === 'description' ||
       field.name === 'content'
     const listItems =
