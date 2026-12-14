@@ -1,10 +1,11 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight, CheckCircle2, ExternalLink } from 'lucide-react'
 import { plainFeatures } from '@/lib/features'
+import ProjectPlaceholder from '@/components/ProjectPlaceholder'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -21,6 +22,9 @@ interface DBProject {
   featured?: boolean
   status: string
   liveDemoUrl?: string
+  badges?: string[]
+  demoOnRequest?: boolean
+  imageAlt?: string
 }
 
 interface Project {
@@ -33,16 +37,27 @@ interface Project {
   featured?: boolean
   image?: string
   liveDemoUrl?: string
+  imageAlt?: string
 }
 
 // ─── Map DB project to display shape ─────────────────────────────────────────
 
 function mapDBProject(p: DBProject): Project {
   const badges: Project['badges'] = []
-  if (p.featured) badges.push({ label: '⭐ Featured', type: 'featured' })
-  badges.push({ label: 'Ready', type: 'ready' })
-  badges.push({ label: 'Customizable', type: 'customizable' })
-  if (p.liveDemoUrl) badges.push({ label: 'Demo on Request', type: 'demo' })
+  if (p.badges && p.badges.length > 0) {
+    // Badges chosen in the admin form (Featured, Available, In Development, Client Project)
+    p.badges.forEach((label) =>
+      badges.push({
+        label: label === 'Featured' ? '⭐ Featured' : label,
+        type: label === 'Featured' ? 'featured' : label === 'Available' ? 'ready' : 'customizable',
+      })
+    )
+  } else {
+    if (p.featured) badges.push({ label: '⭐ Featured', type: 'featured' })
+    badges.push({ label: 'Ready', type: 'ready' })
+    badges.push({ label: 'Customizable', type: 'customizable' })
+  }
+  if (p.demoOnRequest) badges.push({ label: 'Demo on Request', type: 'demo' })
 
   const desc =
     p.shortDescription ||
@@ -59,64 +74,9 @@ function mapDBProject(p: DBProject): Project {
     featured: p.featured,
     image: p.screenshots?.[0] || p.image || undefined,
     liveDemoUrl: p.liveDemoUrl || undefined,
+    imageAlt: p.imageAlt || undefined,
   }
 }
-
-// ─── Static fallback (shown when API is unavailable or DB is empty) ───────────
-
-const STATIC_FALLBACK: Project[] = [
-  {
-    slug: 'laravel-learning-management-system',
-    title: 'Laravel Learning Management System',
-    description:
-      'Full-featured LMS platform with course management, student tracking, quizzes and instructor panel.',
-    tags: ['Laravel', 'MySQL', 'Blade', 'Bootstrap'],
-    badges: [
-      { label: '⭐ Featured', type: 'featured' },
-      { label: 'Customizable', type: 'customizable' },
-      { label: 'Demo on Request', type: 'demo' },
-    ],
-    features: [
-      'Course & lesson management',
-      'Student dashboard & progress tracking',
-      'Quiz & certificate system',
-    ],
-    featured: true,
-  },
-  {
-    slug: 'php-oop-blog-site',
-    title: 'PHP OOP Blog Site',
-    description:
-      'Clean blog platform with OOP architecture, user auth, comments and category management.',
-    tags: ['PHP', 'OOP', 'MySQL'],
-    badges: [
-      { label: 'Ready', type: 'ready' },
-      { label: 'Customizable', type: 'customizable' },
-    ],
-  },
-  {
-    slug: 'laravel-multi-vendor-ecommerce',
-    title: 'Laravel Multi-Vendor eCommerce',
-    description:
-      'Multi-vendor marketplace with seller dashboards, order management and secure payment checkout.',
-    tags: ['Laravel', 'Stripe', 'MySQL'],
-    badges: [
-      { label: 'Ready', type: 'ready' },
-      { label: 'Customizable', type: 'customizable' },
-    ],
-  },
-  {
-    slug: 'production-tracking-system-with-qr-code',
-    title: 'Production Tracking System with QR Code',
-    description:
-      'Smart production tracker with QR scanning, real-time progress monitoring and REST API integration.',
-    tags: ['Django', 'TypeScript', 'Docker'],
-    badges: [
-      { label: 'Ready', type: 'ready' },
-      { label: 'Customizable', type: 'customizable' },
-    ],
-  },
-]
 
 // ─── Badge styles map ─────────────────────────────────────────────────────────
 
@@ -147,69 +107,8 @@ function TagChip({ tag }: { tag: string }) {
   )
 }
 
-function ProjectImagePlaceholder({ tags }: { tags?: string[] }) {
-  return (
-    <div className="relative flex h-full w-full flex-col overflow-hidden bg-gradient-to-br from-slate-900 via-[#0d1525] to-slate-900">
-      <motion.div
-        animate={{ x: ['-120%', '120%'] }}
-        transition={{ duration: 2.2, repeat: Infinity, ease: 'linear', repeatDelay: 1 }}
-        className="pointer-events-none absolute inset-y-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/[0.05] to-transparent"
-      />
-      <div className="flex flex-shrink-0 items-center gap-2 border-b border-slate-700/50 bg-slate-800/90 px-3 py-2">
-        <div className="flex gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-red-400/70" />
-          <span className="h-2 w-2 rounded-full bg-amber-400/70" />
-          <span className="h-2 w-2 rounded-full bg-green-400/70" />
-        </div>
-        <div className="mx-2 flex flex-1 items-center gap-1.5 rounded bg-slate-700/50 px-2 py-0.5">
-          <span className="h-1.5 w-1.5 rounded-full bg-teal-500/60" />
-          <span className="text-[9px] text-slate-500">Preview not available</span>
-        </div>
-      </div>
-      <div className="flex flex-1 overflow-hidden">
-        <div className="flex w-12 flex-col items-center gap-2.5 border-r border-slate-800/70 bg-slate-900/90 py-3">
-          <div className="h-5 w-5 rounded-lg bg-gradient-to-br from-teal-500/80 to-teal-700/80" />
-          <div className="mt-1 flex flex-col gap-1.5">
-            {[true, false, false, false].map((active, i) => (
-              <div key={i} className={`h-2 w-7 rounded ${active ? 'bg-teal-700/60' : 'bg-slate-700/40'}`} />
-            ))}
-          </div>
-        </div>
-        <div className="flex-1 overflow-hidden p-3">
-          <div className="mb-2.5 grid grid-cols-3 gap-1.5">
-            <div className="rounded-lg bg-teal-900/40 p-2">
-              <div className="h-1.5 w-full rounded bg-teal-700/60" />
-              <div className="mt-1.5 h-3 w-2/3 rounded bg-teal-500/30" />
-            </div>
-            {[0, 1].map((i) => (
-              <div key={i} className="rounded-lg bg-slate-800/70 p-2">
-                <div className="h-1.5 w-full rounded bg-slate-600/60" />
-                <div className="mt-1.5 h-3 w-2/3 rounded bg-slate-500/30" />
-              </div>
-            ))}
-          </div>
-          <div className="space-y-1.5">
-            {[true, false, false].map((active, i) => (
-              <div key={i} className="flex items-center gap-2 rounded-lg bg-slate-800/60 p-1.5">
-                <div className={`h-3.5 w-3.5 flex-shrink-0 rounded ${active ? 'bg-teal-700/70' : 'bg-slate-700/60'}`} />
-                <div className="h-2 flex-1 rounded bg-slate-600/50" />
-                <div className={`h-3 w-6 flex-shrink-0 rounded-full ${active ? 'bg-green-800/50' : 'bg-slate-700/40'}`} />
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-      {tags && tags.length > 0 && (
-        <div className="flex flex-wrap gap-1 border-t border-slate-800/60 px-3 py-2">
-          {tags.slice(0, 3).map((t) => (
-            <span key={t} className="rounded-full bg-teal-900/50 px-2 py-0.5 text-[9px] font-bold text-teal-400">
-              {t}
-            </span>
-          ))}
-        </div>
-      )}
-    </div>
-  )
+function ProjectImagePlaceholder({ title, tags }: { title: string; tags?: string[] }) {
+  return <ProjectPlaceholder title={title} tags={tags} />
 }
 
 // ─── Browser chrome bar ───────────────────────────────────────────────────────
@@ -299,7 +198,7 @@ function PreviewPanel({
         <div className="relative flex-1 overflow-hidden">
           <img loading="lazy" decoding="async"
             src={project.image}
-            alt={project.title}
+            alt={project.imageAlt || project.title}
             className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
             onError={onImgError}
           />
@@ -308,7 +207,7 @@ function PreviewPanel({
     )
   }
 
-  return <ProjectImagePlaceholder tags={project.tags} />
+  return <ProjectImagePlaceholder title={project.title} tags={project.tags} />
 }
 
 // ─── Featured hero card ───────────────────────────────────────────────────────
@@ -437,12 +336,12 @@ function GridCard({ project, index }: { project: Project; index: number }) {
         ) : showImage ? (
           <img loading="lazy" decoding="async"
             src={project.image}
-            alt={project.title}
+            alt={project.imageAlt || project.title}
             className="h-full w-full object-cover transition duration-500 group-hover:scale-110"
             onError={() => setImgFailed(true)}
           />
         ) : (
-          <ProjectImagePlaceholder tags={project.tags} />
+          <ProjectImagePlaceholder title={project.title} tags={project.tags} />
         )}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
       </div>
@@ -490,21 +389,15 @@ function GridCard({ project, index }: { project: Project; index: number }) {
 
 // ─── Section ──────────────────────────────────────────────────────────────────
 
-export default function ProjectsSection() {
-  const [projects, setProjects] = useState<Project[]>(STATIC_FALLBACK)
-
-  useEffect(() => {
-    fetch('/api/projects')
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.success && Array.isArray(data.data) && data.data.length > 0) {
-          setProjects(data.data.map(mapDBProject))
-        }
-      })
-      .catch(() => {
-        // keep static fallback
-      })
-  }, [])
+export default function ProjectsSection({
+  projects: dbProjects,
+  pricingNote,
+}: {
+  projects: DBProject[]
+  /** Custom pricing message from site settings (replaces the default "No fixed price" note). */
+  pricingNote?: string
+}) {
+  const projects = dbProjects.map(mapDBProject)
 
   const featuredProject = projects.find((p) => p.featured) ?? projects[0]
   const gridProjects = projects.filter((p) => p !== featuredProject)
@@ -583,8 +476,14 @@ export default function ProjectsSection() {
             💡
           </span>
           <p className="text-sm leading-7 text-slate-400">
-            <span className="font-bold text-white">No fixed price.</span>{' '}
-            Send an enquiry with your requirements — I will review and respond within 24 hours.
+            {pricingNote ? (
+              pricingNote
+            ) : (
+              <>
+                <span className="font-bold text-white">No fixed price.</span>{' '}
+                Send an enquiry with your requirements — I will review and respond within 24 hours.
+              </>
+            )}
           </p>
         </motion.div>
 
