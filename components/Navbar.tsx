@@ -6,17 +6,19 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, LayoutDashboard, Menu, X } from 'lucide-react'
 
-const NAV_LINKS = [
+const ALL_NAV_LINKS = [
   { label: 'Home',     href: '/'         },
   { label: 'About',    href: '/about'    },
   { label: 'Services', href: '/services' },
   { label: 'Projects', href: '/projects' },
   { label: 'Courses',  href: '/courses'  },
-  { label: 'Blog',     href: '/blog'     },
+  { label: 'Blog',     href: '/blog', blog: true },
   { label: 'Contact',  href: '/contact'  },
 ]
 
-export default function Navbar() {
+export default function Navbar({ showBlog = false }: { showBlog?: boolean }) {
+  // Blog is hidden until there is at least one published post.
+  const NAV_LINKS = ALL_NAV_LINKS.filter((l) => !('blog' in l) || showBlog)
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()

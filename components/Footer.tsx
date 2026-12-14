@@ -1,12 +1,13 @@
 import Link from 'next/link'
 import { ArrowRight, Facebook, Github, Linkedin, Mail, MapPin, MessageCircle } from 'lucide-react'
 import { WHATSAPP_DISPLAY, WHATSAPP_URL } from '@/lib/constants'
+import { isRealUrl, type PublicSettings } from '@/lib/site'
 
 const EXPLORE_LINKS = [
   { label: 'About Me',  href: '/about'    },
   { label: 'Services',  href: '/services' },
   { label: 'Projects',  href: '/projects' },
-  { label: 'Blog',      href: '/blog'     },
+  { label: 'Blog',      href: '/blog',  blog: true },
   { label: 'Hire Me',   href: '/hire'     },
 ]
 
@@ -17,14 +18,20 @@ const PLATFORM_LINKS = [
   { label: 'Dashboard',         href: '/dashboard'          },
 ]
 
-const SOCIAL_LINKS = [
-  { label: 'GitHub',    href: 'https://github.com/shafikcmt',         icon: Github    },
-  { label: 'LinkedIn',  href: 'https://linkedin.com/in/shafikcmt',    icon: Linkedin  },
-  { label: 'Facebook',  href: '#',                                     icon: Facebook  },
-]
-
-export default function Footer() {
+export default function Footer({ settings = {}, showBlog = false }: { settings?: PublicSettings; showBlog?: boolean }) {
   const year = new Date().getFullYear()
+  // Links come from site settings; any link that is empty or "#" is hidden.
+  const SOCIAL_LINKS = [
+    { label: 'GitHub',   href: settings.github || 'https://github.com/shafikcmt',                   icon: Github   },
+    { label: 'LinkedIn', href: settings.linkedin || 'https://www.linkedin.com/in/shafikcmt',        icon: Linkedin },
+    { label: 'Facebook', href: settings.facebook,                                                   icon: Facebook },
+  ].filter((l) => isRealUrl(l.href)) as { label: string; href: string; icon: typeof Github }[]
+  const exploreLinks = EXPLORE_LINKS.filter((l) => !l.blog || showBlog)
+  const legalLinks = [
+    { label: 'Privacy Policy', href: settings.privacyUrl },
+    { label: 'Terms of Use',   href: settings.termsUrl },
+    { label: 'Sitemap',        href: '/sitemap.xml' },
+  ].filter((l) => isRealUrl(l.href)) as { label: string; href: string }[]
 
   return (
     <footer className="border-t border-slate-100 bg-white">
@@ -82,7 +89,7 @@ export default function Footer() {
               Explore
             </h4>
             <ul className="space-y-3">
-              {EXPLORE_LINKS.map((link) => (
+              {exploreLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
@@ -165,15 +172,17 @@ export default function Footer() {
             © {year} Md Shafiqul Islam. All rights reserved.
           </p>
           <div className="flex flex-wrap gap-x-5 gap-y-1">
-            {[
-              { label: 'Privacy Policy', href: '#' },
-              { label: 'Terms of Use',   href: '#' },
-              { label: 'Sitemap',        href: '#' },
-            ].map((l) => (
-              <Link key={l.label} href={l.href} className="text-xs text-slate-400 transition hover:text-teal-600">
-                {l.label}
-              </Link>
-            ))}
+            {legalLinks.map((l) =>
+              l.href.startsWith('http') || l.href.endsWith('.xml') ? (
+                <a key={l.label} href={l.href} className="text-xs text-slate-400 transition hover:text-teal-600">
+                  {l.label}
+                </a>
+              ) : (
+                <Link key={l.label} href={l.href} className="text-xs text-slate-400 transition hover:text-teal-600">
+                  {l.label}
+                </Link>
+              )
+            )}
           </div>
         </div>
 

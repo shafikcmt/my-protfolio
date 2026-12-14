@@ -11,6 +11,9 @@ const WebsiteSettingSchema = new mongoose.Schema(
     github: String,
     linkedin: String,
     facebook: String,
+    privacyUrl: String,
+    termsUrl: String,
+    pricingMessage: String,
     maintenanceMode: {
       type: Boolean,
       default: false,

@@ -8,8 +8,17 @@ import Footer from '@/components/Footer'
 import WhatsAppButton from '@/components/WhatsAppButton'
 import VisitTracker from '@/components/VisitTracker'
 import SalesChat from '@/components/SalesChat'
+import type { PublicSettings } from '@/lib/site'
 
-export default function ClientLayout({ children }: { children: ReactNode }) {
+export default function ClientLayout({
+  children,
+  settings = {},
+  showBlog = false,
+}: {
+  children: ReactNode
+  settings?: PublicSettings
+  showBlog?: boolean
+}) {
   const pathname = usePathname()
   const [maintenance, setMaintenance] = useState(false)
   const [maintenanceMessage, setMaintenanceMessage] = useState('')
@@ -38,7 +47,7 @@ export default function ClientLayout({ children }: { children: ReactNode }) {
   return (
     <AuthProvider>
       <VisitTracker />
-      {showLayout && <Navbar />}
+      {showLayout && <Navbar showBlog={showBlog} />}
       <main className="min-h-screen relative">
         {maintenance && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 text-center p-6">
@@ -50,7 +59,7 @@ export default function ClientLayout({ children }: { children: ReactNode }) {
         )}
         {children}
       </main>
-      {showLayout && <Footer />}
+      {showLayout && <Footer settings={settings} showBlog={showBlog} />}
       {showLayout && <WhatsAppButton />}
       {showLayout && <SalesChat />}
     </AuthProvider>
