@@ -33,25 +33,22 @@ export default function CTA() {
           {/* Social Links */}
           <div className="mt-12 flex justify-center gap-6">
             <a
-              href="#"
+              href="https://github.com/shafikcmt"
+              target="_blank"
+              rel="noopener noreferrer"
               className="w-12 h-12 bg-white bg-opacity-20 hover:bg-opacity-30 rounded-full flex items-center justify-center transition-all text-xl"
               aria-label="GitHub"
             >
               🐙
             </a>
             <a
-              href="#"
+              href="https://www.linkedin.com/in/shafikcmt"
+              target="_blank"
+              rel="noopener noreferrer"
               className="w-12 h-12 bg-white bg-opacity-20 hover:bg-opacity-30 rounded-full flex items-center justify-center transition-all text-xl"
               aria-label="LinkedIn"
             >
               💼
-            </a>
-            <a
-              href="#"
-              className="w-12 h-12 bg-white bg-opacity-20 hover:bg-opacity-30 rounded-full flex items-center justify-center transition-all text-xl"
-              aria-label="Twitter"
-            >
-              𝕏
             </a>
           </div>
         </div>

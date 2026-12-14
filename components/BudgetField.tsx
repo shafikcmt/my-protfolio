@@ -1,7 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Check, PenLine } from 'lucide-react'
+import { PRICING_DEFAULTS } from '@/lib/site'
 
 /**
  * Budget picker used by every enquiry / order form.
@@ -22,6 +23,18 @@ interface BudgetFieldProps {
 }
 
 export default function BudgetField({ id = 'budget', label = 'Budget', value, onChange, hideLabel }: BudgetFieldProps) {
+  // One pricing message for the whole site (Admin → Settings → "Pricing message"); the
+  // current wording stays until that setting is filled in.
+  const [pricingNote, setPricingNote] = useState<string>(PRICING_DEFAULTS.contact)
+  useEffect(() => {
+    fetch('/api/settings')
+      .then((res) => res.json())
+      .then((json) => {
+        const message = json?.data?.pricingMessage
+        if (message && String(message).trim()) setPricingNote(String(message).trim())
+      })
+      .catch(() => undefined)
+  }, [])
   const isPreset = BUDGET_PRESETS.includes(value)
   const [custom, setCustom] = useState(Boolean(value) && !isPreset)
   const showCustom = custom || (Boolean(value) && !isPreset)
@@ -77,9 +90,7 @@ export default function BudgetField({ id = 'budget', label = 'Budget', value, on
           className="input-field mt-2.5"
         />
       )}
-      <p className="mt-1.5 text-xs text-slate-500">
-        Most custom web apps start from $800. Different budget? Choose “Type my own” — I’ll suggest the best option for it.
-      </p>
+      <p className="mt-1.5 text-xs text-slate-500">{pricingNote}</p>
     </div>
   )
 }
