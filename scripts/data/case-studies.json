@@ -1,0 +1,1108 @@
+[
+  {
+    "title": "GarmentFlow ERP: BOM, Merchandising & Procurement for Garment Factories",
+    "slug": "garments-bom-merchandising-erp",
+    "category": "Garments ERP",
+    "badges": [
+      "Featured",
+      "In Development"
+    ],
+    "featured": true,
+    "sortOrder": 1,
+    "privateRepo": true,
+    "demoOnRequest": true,
+    "shortDescription": "A web ERP for garment exporters that connects buyer styles, BOM, costing, purchase approvals, store and shipments in one system, built department by department.",
+    "technologies": [
+      "Laravel 12",
+      "PHP 8.2",
+      "PostgreSQL",
+      "Tailwind CSS",
+      "Alpine.js",
+      "Spatie Permission",
+      "Laravel Excel",
+      "DomPDF"
+    ],
+    "seoTitle": "Garments BOM & Merchandising ERP Software | Shafiqul Islam",
+    "seoDescription": "Custom garments ERP for Bangladesh exporters: buyer style library, BOM with approvals, costing, purchase requisitions, store, OCR summaries and shipment tracking.",
+    "heroTitle": "Garments BOM, Merchandising & Procurement ERP",
+    "subtitle": "One system for merchandisers, commercial, store and accounts teams, from buyer style to BOM, purchase, receiving and shipment, with approvals and an audit trail at every step.",
+    "highlights": [
+      {
+        "title": "Style to BOM",
+        "text": "Mother and child styles, size breakdown and BOM in one place."
+      },
+      {
+        "title": "Multi-step approvals",
+        "text": "BOM and purchase requisitions move through set approval stages."
+      },
+      {
+        "title": "Excel in, Excel out",
+        "text": "Import buyer orders with saved column mappings and export reports."
+      },
+      {
+        "title": "Role-based access",
+        "text": "Each department sees only the screens it needs."
+      }
+    ],
+    "industry": "Apparel manufacturing and export",
+    "role": "Full-stack developer (analysis, database design, backend, UI)",
+    "duration": "[X months, ongoing]",
+    "imageAlt": "Garments BOM and merchandising ERP dashboard (concept)",
+    "aboutEyebrow": "About the project",
+    "aboutHeading": "Replacing scattered Excel files with one connected ERP",
+    "aboutParagraphs": [
+      "Garment exporters often run merchandising, purchasing and store work on separate Excel files and email threads. A change in a buyer's order has to be copied by hand into the BOM, the purchase list and the store records, and mistakes show up late, usually as wrong or missing materials.",
+      "This ERP keeps that chain in one database. Merchandisers build the style library and BOM, the system turns approved BOMs into purchase requisitions, commercial and store teams track booking POs, receiving and issues, and management sees the status on dashboards.",
+      "The system is being built department by department. Merchandising is the most complete module, procurement and store are in progress, and commercial, accounts and production modules are planned next."
+    ],
+    "featureCards": [
+      {
+        "title": "Buyer, season and style library",
+        "description": "Mother and child styles with size breakdown and full history.",
+        "status": "available"
+      },
+      {
+        "title": "Buyer order import",
+        "description": "Import Excel files with saved column-mapping profiles for each buyer.",
+        "status": "available"
+      },
+      {
+        "title": "BOM with approvals",
+        "description": "Build bills of materials and send them through approval steps.",
+        "status": "available"
+      },
+      {
+        "title": "Costing templates",
+        "description": "Reusable costing sheets per product type.",
+        "status": "available"
+      },
+      {
+        "title": "Samples and TnA follow-up",
+        "description": "Track samples, time-and-action dates and follow-up tasks.",
+        "status": "available"
+      },
+      {
+        "title": "Purchase requisitions",
+        "description": "Multi-stage approval before anything is bought.",
+        "status": "available"
+      },
+      {
+        "title": "Comparative statements",
+        "description": "Collect supplier quotes and compare them side by side.",
+        "status": "available"
+      },
+      {
+        "title": "Store and stock ledger",
+        "description": "Material receiving, requisition, issue and a running stock ledger.",
+        "status": "available"
+      },
+      {
+        "title": "OCR summary sheets",
+        "description": "Contract, material, payment and clearance summaries built from the order database.",
+        "status": "available"
+      }
+    ],
+    "benefitsHeading": "Why choose this system",
+    "benefits": [
+      {
+        "title": "Fewer copy-paste errors between merchandising, purchase and store.",
+        "text": ""
+      },
+      {
+        "title": "Clear approval trail for every BOM and purchase.",
+        "text": ""
+      },
+      {
+        "title": "Faster reports for buyers and management.",
+        "text": ""
+      },
+      {
+        "title": "One source of truth for style, material and stock data.",
+        "text": ""
+      },
+      {
+        "title": "Built for how Bangladeshi garment factories already work, including Excel.",
+        "text": ""
+      },
+      {
+        "title": "Can grow module by module as the factory needs.",
+        "text": ""
+      }
+    ],
+    "clientProblem": "Order, BOM and purchase data lived in many Excel files. Changes were missed, approvals happened over email, and nobody had a live view of material status.",
+    "solution": "A Laravel ERP with a shared style library, BOM and costing, approval workflows, purchase and store modules, Excel import/export and role-based dashboards.",
+    "results": [
+      "Merchandising workflow runs end to end in one system.",
+      "Approvals and changes are logged with who and when.",
+      "[Add a real outcome when you have one, for example time saved per order]"
+    ],
+    "archIntro": "A modular Laravel monolith with a service layer, built for many departments and strict permissions.",
+    "archStack": [
+      "Laravel 12",
+      "PHP 8.2",
+      "PostgreSQL",
+      "Tailwind",
+      "Alpine.js",
+      "Spatie Permission",
+      "Laravel Excel",
+      "DomPDF"
+    ],
+    "archBullets": [
+      "118 data models and 213 database migrations covering styles, BOM, purchase, store and shipments.",
+      "Role and permission control per department with Spatie Permission.",
+      "Excel import with mapping profiles and PDF/Excel exports.",
+      "Activity log and email templates for approvals.",
+      "Over 230 automated test files."
+    ],
+    "archNotes": [
+      "Each department module shares the same core data (buyer, style, material), so a change in one place flows to the others."
+    ],
+    "archDisclaimer": "Screens and numbers shown are examples. Each installation is set up for the factory's own process.",
+    "faq": [
+      {
+        "question": "Can it be customized for my factory?",
+        "answer": "Yes. Approval steps, BOM fields, reports and roles are set up for your process."
+      },
+      {
+        "question": "Can we keep using Excel?",
+        "answer": "Yes. Buyer orders can be imported from Excel and most reports can be exported."
+      },
+      {
+        "question": "Which departments are covered?",
+        "answer": "Merchandising today, procurement and store in progress, and commercial, accounts and production planned."
+      },
+      {
+        "question": "Is it cloud or on-premise?",
+        "answer": "It can run on a cloud server or your own server."
+      },
+      {
+        "question": "Can I see a demo?",
+        "answer": "Yes, request a live demo and I'll walk you through it with sample data."
+      }
+    ],
+    "ctaHeading": "Need an ERP that fits your garment workflow?",
+    "ctaText": "Tell me how your merchandising, purchase and store teams work today, and I'll show you how this system can be set up for you.",
+    "ctaButton": "Request a Custom Quotation",
+    "description": "Garment exporters often run merchandising, purchasing and store work on separate Excel files and email threads. A change in a buyer's order has to be copied by hand into the BOM, the purchase list and the store records, and mistakes show up late, usually as wrong or missing materials.\n\nThis ERP keeps that chain in one database. Merchandisers build the style library and BOM, the system turns approved BOMs into purchase requisitions, commercial and store teams track booking POs, receiving and issues, and management sees the status on dashboards.\n\nThe system is being built department by department. Merchandising is the most complete module, procurement and store are in progress, and commercial, accounts and production modules are planned next."
+  },
+  {
+    "title": "Live Model Test: Online MCQ Exam Platform (Web, Android & Admin)",
+    "slug": "live-model-test-online-mcq-exam-platform",
+    "category": "EdTech",
+    "badges": [
+      "Client Project",
+      "In Development"
+    ],
+    "featured": false,
+    "sortOrder": 2,
+    "privateRepo": true,
+    "demoOnRequest": true,
+    "shortDescription": "A bilingual (Bangla/English) online exam platform with timed MCQ tests, instant results, merit lists, paid packages and an Android app, built for a client in Bangladesh.",
+    "technologies": [
+      "Django 5",
+      "Django REST Framework",
+      "PostgreSQL",
+      "Redis",
+      "Celery",
+      "Next.js 15",
+      "React Native (Expo)",
+      "Docker"
+    ],
+    "seoTitle": "Online MCQ Exam & Model Test Platform Development | Shafiqul Islam",
+    "seoDescription": "Bilingual online model test platform with timed MCQ exams, autosave, instant scoring, merit lists, subscriptions, SSLCommerz payments, admin panel and Android app.",
+    "heroTitle": "Live Model Test: Online MCQ Exam Platform",
+    "subtitle": "Students take timed model tests on web or Android, get their score and merit position right after the exam, and buy exam packages online. Admins build question banks and exams from one panel.",
+    "highlights": [
+      {
+        "title": "Never lose an answer",
+        "text": "Answers autosave and sync, and an exam can be resumed."
+      },
+      {
+        "title": "Fair, server-side scoring",
+        "text": "Scores are calculated on the server, not in the browser."
+      },
+      {
+        "title": "Merit lists and leaderboards",
+        "text": "Students see their rank after each exam."
+      },
+      {
+        "title": "Web, Android and admin",
+        "text": "Three apps on one secure API."
+      }
+    ],
+    "industry": "Education / exam preparation",
+    "role": "Full-stack developer (API, admin panel, web, mobile)",
+    "duration": "[X months, ongoing]",
+    "imageAlt": "Online MCQ model test platform on web and mobile (concept)",
+    "aboutEyebrow": "About the project",
+    "aboutHeading": "A model test platform built for exam season traffic",
+    "aboutParagraphs": [
+      "Students in Bangladesh prepare for admission, job and board exams with model tests. The client needed a platform where thousands of students can sit the same timed exam, get a fair result at once and see where they stand.",
+      "I built a Django REST API with a Next.js admin panel, a bilingual public website and a React Native Android app. Admins manage categories, subjects and a question bank with images, build exams with publish rules and sell them as packages. Students log in with their mobile number and an SMS code.",
+      "The exam engine saves every answer, handles poor connections, submits automatically when time runs out and scores on the server. The admin panel is demo-ready, while the public site, the Android release and live payments are being finished."
+    ],
+    "featureCards": [
+      {
+        "title": "Mobile number login",
+        "description": "Sign in with an SMS one-time code, no password to remember.",
+        "status": "available"
+      },
+      {
+        "title": "Question bank",
+        "description": "Categories, subjects and questions with images, in Bangla and English.",
+        "status": "available"
+      },
+      {
+        "title": "Exam builder",
+        "description": "Set time, marks, negative marking and publish rules.",
+        "status": "available"
+      },
+      {
+        "title": "Exam engine",
+        "description": "Start, resume, autosave and batch sync of answers.",
+        "status": "available"
+      },
+      {
+        "title": "Auto submit",
+        "description": "Exams finish automatically when the time is up.",
+        "status": "available"
+      },
+      {
+        "title": "Instant results",
+        "description": "Server-side scoring with answer review.",
+        "status": "available"
+      },
+      {
+        "title": "Merit lists and leaderboards",
+        "description": "Rank students for every exam.",
+        "status": "available"
+      },
+      {
+        "title": "Packages and subscriptions",
+        "description": "Paid exam packages with access control and SSLCommerz checkout.",
+        "status": "available"
+      },
+      {
+        "title": "CMS",
+        "description": "Announcements, FAQ, pages and a contact inbox.",
+        "status": "available"
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Students can keep going even with a weak internet connection.",
+        "text": ""
+      },
+      {
+        "title": "Results can't be changed from the student's device.",
+        "text": ""
+      },
+      {
+        "title": "Coaching centers can sell exams online.",
+        "text": ""
+      },
+      {
+        "title": "One admin panel for questions, exams, packages and content.",
+        "text": ""
+      },
+      {
+        "title": "Every important change is kept in an audit log.",
+        "text": ""
+      },
+      {
+        "title": "Bangla-first design for local students.",
+        "text": ""
+      }
+    ],
+    "clientProblem": "The client needed fair, timed online exams for many students at once, with instant results and a way to sell exam packages.",
+    "solution": "A Django API with Redis and Celery for background jobs, a Next.js admin panel and website, and an Expo Android app, with autosave, server-side scoring and merit lists.",
+    "results": [
+      "Admin panel ready for client demos.",
+      "Android app screens complete, Play Store release in progress.",
+      "[Add launch date and student numbers after go-live]"
+    ],
+    "archIntro": "API-first architecture so the website, admin panel and Android app share the same rules.",
+    "archStack": [
+      "Django 5.2",
+      "DRF",
+      "PostgreSQL 16",
+      "Redis",
+      "Celery",
+      "JWT",
+      "Next.js 15",
+      "React Native / Expo",
+      "Docker",
+      "GitHub Actions"
+    ],
+    "archBullets": [
+      "JWT authentication with SMS OTP login.",
+      "Celery jobs for auto-finalizing exams, payment reconciliation and subscription expiry.",
+      "Append-only audit log for sensitive actions.",
+      "Payment verification on the server before access is given.",
+      "Automated tests (backend, Vitest, Playwright) and CI on GitHub Actions."
+    ],
+    "archNotes": [
+      "Answers are saved in small batches, so a dropped connection costs nothing, and the final score is always calculated on the server."
+    ],
+    "archDisclaimer": "This is a client project. Screens are shown with sample data and the client's permission.",
+    "faq": [
+      {
+        "question": "Can I get a platform like this for my coaching center?",
+        "answer": "Yes. Branding, exam rules and packages can be set up for you."
+      },
+      {
+        "question": "Does it work in Bangla?",
+        "answer": "Yes, the interface and questions support Bangla and English."
+      },
+      {
+        "question": "Which payment methods are supported?",
+        "answer": "SSLCommerz is integrated, and other gateways can be added."
+      },
+      {
+        "question": "Is there a mobile app?",
+        "answer": "Yes, an Android app built with React Native. iOS can be added."
+      },
+      {
+        "question": "What happens if a student's internet drops?",
+        "answer": "Answers are saved as they go, and the student can resume the exam."
+      }
+    ],
+    "ctaHeading": "Want your own online exam platform?",
+    "ctaText": "Tell me about your students, exams and pricing, and I'll plan a version for your coaching center or school.",
+    "ctaButton": "Request a Custom Quotation",
+    "description": "Students in Bangladesh prepare for admission, job and board exams with model tests. The client needed a platform where thousands of students can sit the same timed exam, get a fair result at once and see where they stand.\n\nI built a Django REST API with a Next.js admin panel, a bilingual public website and a React Native Android app. Admins manage categories, subjects and a question bank with images, build exams with publish rules and sell them as packages. Students log in with their mobile number and an SMS code.\n\nThe exam engine saves every answer, handles poor connections, submits automatically when time runs out and scores on the server. The admin panel is demo-ready, while the public site, the Android release and live payments are being finished."
+  },
+  {
+    "title": "VisaDeskPro: Visa Processing & Recruitment Agency Management SaaS",
+    "slug": "visadeskpro-visa-processing-agency-saas",
+    "category": "SaaS",
+    "badges": [
+      "Featured",
+      "SaaS"
+    ],
+    "featured": true,
+    "sortOrder": 3,
+    "privateRepo": true,
+    "demoOnRequest": true,
+    "shortDescription": "A multi-agency SaaS for Saudi recruitment agencies in Bangladesh that tracks every candidate from passport to MOFA, medical, visa stamping, BMET clearance and delivery, and prints embassy-ready documents.",
+    "technologies": [
+      "Laravel 12",
+      "PHP 8.2",
+      "MySQL 8",
+      "Bootstrap 5",
+      "DomPDF",
+      "Spatie Permission"
+    ],
+    "seoTitle": "Recruitment Agency & Visa Processing Software (Saudi) | Shafiqul Islam",
+    "seoDescription": "SaaS for Bangladeshi recruiting agencies: candidate files, passport expiry alerts, MOFA, medical, visa stamping, BMET clearance, agent accounts, invoices and A4 embassy print forms.",
+    "heroTitle": "VisaDeskPro: Visa Processing Software for Recruitment Agencies",
+    "subtitle": "Every candidate's file, step and payment in one place, with automatic expiry alerts and embassy forms printed in the right format.",
+    "highlights": [
+      {
+        "title": "Full visa pipeline",
+        "text": "Passport, MOFA, medical, visa, stamping, BMET and delivery."
+      },
+      {
+        "title": "Embassy-ready printing",
+        "text": "A4 forms with Arabic text and barcodes."
+      },
+      {
+        "title": "Expiry alerts",
+        "text": "Passport and license expiry checks run on their own."
+      },
+      {
+        "title": "Multi-agency SaaS",
+        "text": "Each agency has its own users, data and subscription."
+      }
+    ],
+    "industry": "Overseas recruitment / visa processing",
+    "role": "Full-stack developer and SaaS architect",
+    "duration": "[X months]",
+    "imageAlt": "Visa processing pipeline dashboard (concept)",
+    "aboutEyebrow": "About the project",
+    "aboutHeading": "From paper files to one tracked pipeline",
+    "aboutParagraphs": [
+      "Recruitment agencies sending workers to Saudi Arabia handle hundreds of candidates at once. Each file passes through many steps and offices, and agencies usually track them on paper, Excel and phone calls. A missed passport expiry or a lost step can delay a worker's flight by weeks.",
+      "VisaDeskPro gives each agency one dashboard for every candidate. Staff record each step, from passport and MOFA to medical, visa stamping, BMET clearance and delivery, and the system prints the documents the embassy expects.",
+      "It also handles the business side: agents and their balances, invoices, payment receipts, expenses and staff attendance. As a SaaS, one installation serves many agencies with separate data and subscription plans."
+    ],
+    "featureCards": [
+      {
+        "title": "Candidate profiles",
+        "description": "One file per candidate with documents and full history.",
+        "status": "available"
+      },
+      {
+        "title": "Passport tracking",
+        "description": "Expiry alerts before passports run out.",
+        "status": "available"
+      },
+      {
+        "title": "MOFA and Double MOFA entries",
+        "description": "Record and track each submission.",
+        "status": "available"
+      },
+      {
+        "title": "Medical and visa steps",
+        "description": "Track medical results, visa and stamping.",
+        "status": "available"
+      },
+      {
+        "title": "BMET clearance",
+        "description": "Track BMET entries and manpower completion.",
+        "status": "available"
+      },
+      {
+        "title": "Embassy submission lists",
+        "description": "Prepare batch lists for the embassy.",
+        "status": "available"
+      },
+      {
+        "title": "A4 print and PDF",
+        "description": "Forms with Arabic text and barcodes in the embassy format.",
+        "status": "available"
+      },
+      {
+        "title": "Agents and accounts",
+        "description": "Agent transactions, invoices, receipts, vouchers and expenses.",
+        "status": "available"
+      },
+      {
+        "title": "HR and notices",
+        "description": "Staff attendance, shifts, leave, notices and notes.",
+        "status": "available"
+      }
+    ],
+    "benefits": [
+      {
+        "title": "See at a glance which step every candidate is on.",
+        "text": ""
+      },
+      {
+        "title": "Fewer delays from expired passports or missed steps.",
+        "text": ""
+      },
+      {
+        "title": "Less time spent filling and printing forms by hand.",
+        "text": ""
+      },
+      {
+        "title": "Clear accounts with each agent.",
+        "text": ""
+      },
+      {
+        "title": "Separate, secure data for every agency.",
+        "text": ""
+      },
+      {
+        "title": "Daily database backup and an audit log of changes.",
+        "text": ""
+      }
+    ],
+    "clientProblem": "Agencies tracked candidates on paper and Excel, printed embassy forms by hand and found out about expired passports too late.",
+    "solution": "A multi-tenant Laravel SaaS with the full visa pipeline, automatic expiry checks, embassy-format printing and built-in accounts.",
+    "results": [
+      "Every candidate's status in one dashboard.",
+      "Embassy documents printed from saved data.",
+      "[Add a real outcome, for example number of agencies or files handled]"
+    ],
+    "archIntro": "A multi-tenant Laravel application where each agency's data stays separate.",
+    "archStack": [
+      "Laravel 12",
+      "PHP 8.2",
+      "MySQL 8",
+      "Bootstrap 5",
+      "Laravel Breeze",
+      "Spatie Permission",
+      "DomPDF"
+    ],
+    "archBullets": [
+      "Roles: Super Admin, Agency Admin and Agency User.",
+      "Subscription plans with expiry reminders by email.",
+      "Scheduled jobs for passport and license expiry checks and daily backups.",
+      "PDF generation with Arabic text and barcodes.",
+      "Audit log for every important change."
+    ],
+    "archNotes": [
+      "Print layouts were matched against the embassy's own reference forms, so staff don't need to retype anything."
+    ],
+    "archDisclaimer": "All screens use sample data. No real candidate data is shown.",
+    "faq": [
+      {
+        "question": "Is it only for Saudi visas?",
+        "answer": "It is built for the Saudi process, and other countries' steps can be added."
+      },
+      {
+        "question": "Can many agencies use it?",
+        "answer": "Yes, it's a SaaS with separate data for each agency."
+      },
+      {
+        "question": "Can it print embassy forms?",
+        "answer": "Yes, in A4 format with Arabic text and barcodes."
+      },
+      {
+        "question": "Can I host it on my own server?",
+        "answer": "Yes, it runs on standard cPanel or VPS hosting."
+      },
+      {
+        "question": "Is candidate data safe?",
+        "answer": "Access is role-based, every change is logged, and the database is backed up daily."
+      }
+    ],
+    "ctaHeading": "Running a recruitment agency?",
+    "ctaText": "Tell me about your process and I'll show you VisaDeskPro with sample data, set up for your steps and forms.",
+    "ctaButton": "Request a Custom Quotation",
+    "description": "Recruitment agencies sending workers to Saudi Arabia handle hundreds of candidates at once. Each file passes through many steps and offices, and agencies usually track them on paper, Excel and phone calls. A missed passport expiry or a lost step can delay a worker's flight by weeks.\n\nVisaDeskPro gives each agency one dashboard for every candidate. Staff record each step, from passport and MOFA to medical, visa stamping, BMET clearance and delivery, and the system prints the documents the embassy expects.\n\nIt also handles the business side: agents and their balances, invoices, payment receipts, expenses and staff attendance. As a SaaS, one installation serves many agencies with separate data and subscription plans."
+  },
+  {
+    "title": "HeavenlyMatch: Bangla Matrimony Platform with Smart Matching",
+    "slug": "heavenlymatch-matrimony-platform",
+    "category": "Matrimony Platform",
+    "badges": [
+      "Available"
+    ],
+    "featured": false,
+    "sortOrder": 4,
+    "privateRepo": true,
+    "demoOnRequest": true,
+    "shortDescription": "A bilingual matrimony website with a biodata builder, a weighted matching engine, photo privacy controls, chat, membership plans and bKash/Nagad payments.",
+    "technologies": [
+      "Laravel 11",
+      "PHP 8.2",
+      "MySQL",
+      "Blade",
+      "Tailwind CSS",
+      "SSLCommerz"
+    ],
+    "seoTitle": "Matrimony Website Development (Bangla) | HeavenlyMatch | Shafiqul Islam",
+    "seoDescription": "Bangla/English matrimony platform with biodata builder, smart match score, photo privacy, chat, contact requests, membership plans and bKash/Nagad payments.",
+    "heroTitle": "HeavenlyMatch: Matrimony Platform with Smart Matching and Photo Privacy",
+    "subtitle": "Families build a full biodata, see ranked matches, and contact each other safely, while photos stay private until the owner says yes.",
+    "highlights": [
+      {
+        "title": "Smart match score",
+        "text": "Matches ranked by age, location, religion, education and more."
+      },
+      {
+        "title": "Photo privacy",
+        "text": "Blurred photos and access requests."
+      },
+      {
+        "title": "Membership plans",
+        "text": "Paid plans, contact packs and coupons."
+      },
+      {
+        "title": "Local payments",
+        "text": "bKash and Nagad with admin approval."
+      }
+    ],
+    "industry": "Matrimony / social platform",
+    "role": "Full-stack developer",
+    "duration": "[X months]",
+    "imageAlt": "HeavenlyMatch matrimony platform with match score (concept)",
+    "aboutEyebrow": "About the project",
+    "aboutHeading": "A matrimony site built around trust and privacy",
+    "aboutParagraphs": [
+      "On matrimony sites, families worry about who can see their photos and contact details, and members get tired of scrolling through profiles that don't fit. HeavenlyMatch was built to solve both.",
+      "Members fill a step-by-step biodata whose sections and fields the admin can change. A matching engine gives every profile a score, so the best matches come first. Photos can be blurred, and others must request access to see them.",
+      "The platform earns through membership plans, contact packs and profile boosts, paid with bKash, Nagad or SSLCommerz. An admin panel handles biodata approval, payments, plans and reports, and the site is ready for a companion Android app."
+    ],
+    "featureCards": [
+      {
+        "title": "Biodata wizard",
+        "description": "Step-by-step biodata with admin-configurable sections and fields.",
+        "status": "available"
+      },
+      {
+        "title": "Matching engine",
+        "description": "Weighted score using age, location, religion, education, occupation, height, lifestyle, family and activity.",
+        "status": "available"
+      },
+      {
+        "title": "Photo privacy",
+        "description": "Blur, private links and photo access requests.",
+        "status": "available"
+      },
+      {
+        "title": "Search, shortlist and interests",
+        "description": "Save favorites and send interests with reminders.",
+        "status": "available"
+      },
+      {
+        "title": "Inbox chat",
+        "description": "Message between members.",
+        "status": "available"
+      },
+      {
+        "title": "Contact requests and packs",
+        "description": "Contact details shared only with permission or credits.",
+        "status": "available"
+      },
+      {
+        "title": "Membership plans and coupons",
+        "description": "Plans with carryover, coupons, gifts and profile boost.",
+        "status": "available"
+      },
+      {
+        "title": "Secure sign-in",
+        "description": "Google and Facebook login, email and phone OTP.",
+        "status": "available"
+      },
+      {
+        "title": "Safety tools",
+        "description": "Report and block profiles, guardian info, account deletion requests.",
+        "status": "available"
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Members see the most suitable profiles first.",
+        "text": ""
+      },
+      {
+        "title": "Families stay in control of photos and contact details.",
+        "text": ""
+      },
+      {
+        "title": "Several ways to earn: plans, contact packs, boosts.",
+        "text": ""
+      },
+      {
+        "title": "Works in Bangla and English.",
+        "text": ""
+      },
+      {
+        "title": "Local payment methods that people already use.",
+        "text": ""
+      },
+      {
+        "title": "Admin approval keeps fake profiles out.",
+        "text": ""
+      }
+    ],
+    "clientProblem": "Generic matrimony sites show too many unsuitable profiles and expose photos and phone numbers too easily.",
+    "solution": "A Laravel platform with a weighted matching engine, photo privacy, permission-based contact sharing and admin-approved biodata.",
+    "results": [
+      "Complete member journey from sign-up to contact.",
+      "Payments and plans managed from the admin panel.",
+      "[Add real numbers if the site is live]"
+    ],
+    "archIntro": "A Laravel application with dedicated services for matching, photo privacy, membership and coupons.",
+    "archStack": [
+      "Laravel 11",
+      "PHP 8.2",
+      "MySQL",
+      "Blade",
+      "Tailwind",
+      "SSLCommerz",
+      "Socialite"
+    ],
+    "archBullets": [
+      "MatchingEngine service with weighted scoring.",
+      "PhotoPrivacyService with blurred images and token-based links.",
+      "MembershipService with plan carryover; CouponService for chat and contact coupons.",
+      "Manual bKash/Nagad payments with screenshot upload and admin approval.",
+      "SEO-ready pages, sitemap and Android app link support."
+    ],
+    "archNotes": [
+      "Biodata sections are stored as configurable fields, so the admin can add or change questions without code changes."
+    ],
+    "archDisclaimer": "All profiles shown are sample data.",
+    "faq": [
+      {
+        "question": "Can I launch my own matrimony site with this?",
+        "answer": "Yes, it can be branded and set up for your audience."
+      },
+      {
+        "question": "How does matching work?",
+        "answer": "Each profile gets a score based on weighted preferences like age, location and religion."
+      },
+      {
+        "question": "Are photos safe?",
+        "answer": "Photos can be blurred and shown only after the owner approves a request."
+      },
+      {
+        "question": "Which payments are supported?",
+        "answer": "bKash, Nagad (manual with approval) and SSLCommerz."
+      },
+      {
+        "question": "Is there a mobile app?",
+        "answer": "The site is ready for an Android app connection; the app can be built on request."
+      }
+    ],
+    "ctaHeading": "Planning a matrimony platform?",
+    "ctaText": "Tell me about your audience and business model, and I'll set up a version with your branding, plans and matching rules.",
+    "ctaButton": "Request a Custom Quotation",
+    "description": "On matrimony sites, families worry about who can see their photos and contact details, and members get tired of scrolling through profiles that don't fit. HeavenlyMatch was built to solve both.\n\nMembers fill a step-by-step biodata whose sections and fields the admin can change. A matching engine gives every profile a score, so the best matches come first. Photos can be blurred, and others must request access to see them.\n\nThe platform earns through membership plans, contact packs and profile boosts, paid with bKash, Nagad or SSLCommerz. An admin panel handles biodata approval, payments, plans and reports, and the site is ready for a companion Android app."
+  },
+  {
+    "title": "MoslaMart: Bangla-first Spice Store with Retail, Wholesale & Multi-vendor",
+    "slug": "moslamart-spice-ecommerce-wholesale",
+    "category": "eCommerce",
+    "badges": [
+      "Featured",
+      "Available"
+    ],
+    "featured": true,
+    "sortOrder": 5,
+    "privateRepo": false,
+    "demoOnRequest": true,
+    "shortDescription": "A Bangladeshi e-commerce store for spices that sells retail and wholesale, works with multiple vendors, books Pathao and Steadfast couriers, and tracks ads with Meta Pixel and Conversions API.",
+    "technologies": [
+      "Laravel 12",
+      "PHP 8.2",
+      "MySQL",
+      "Blade",
+      "Tailwind CSS",
+      "Pathao API",
+      "Steadfast API",
+      "Meta Conversions API"
+    ],
+    "seoTitle": "Bangladesh E-commerce Website with Courier & Wholesale | MoslaMart | Shafiqul Islam",
+    "seoDescription": "Bangla-first e-commerce for spices: retail and wholesale (paikari) pricing, multi-vendor, COD, bKash/Nagad, Pathao/Steadfast courier, Meta Pixel and CAPI tracking.",
+    "heroTitle": "MoslaMart: Retail and Wholesale E-commerce Built for Bangladesh",
+    "subtitle": "Shoppers buy in Bangla with cash on delivery, wholesale buyers get bulk prices and quotes, and the shop owner books couriers and tracks every order from one panel.",
+    "highlights": [
+      {
+        "title": "Retail + wholesale",
+        "text": "Separate prices, minimum order quantity and quotes."
+      },
+      {
+        "title": "Courier integration",
+        "text": "Pathao, Steadfast and Sundarban with smart suggestions."
+      },
+      {
+        "title": "Multi-vendor",
+        "text": "Vendors, payouts and pickup points."
+      },
+      {
+        "title": "Ad tracking that works",
+        "text": "Meta Pixel plus server-side Conversions API."
+      }
+    ],
+    "industry": "E-commerce / food and spices",
+    "role": "Full-stack developer",
+    "duration": "[X months]",
+    "imageAlt": "MoslaMart spice e-commerce store (concept)",
+    "aboutEyebrow": "About the project",
+    "aboutHeading": "An online shop that works the way Bangladeshi customers buy",
+    "aboutParagraphs": [
+      "Small food businesses in Bangladesh sell to households and to shops at the same time, rely on cash on delivery and depend on Facebook ads. Most ready-made e-commerce themes don't handle wholesale pricing, local couriers or accurate ad tracking.",
+      "MoslaMart is a Bangla-first store with both retail and wholesale (paikari) selling. Wholesale buyers see minimum order quantities, send enquiries and get quotes. Orders can be booked with Pathao, Steadfast or Sundarban, and delivery charges follow the Bangladesh address system down to union level.",
+      "The shop owner also gets multi-vendor support, a credit ledger (khata) for regular buyers, returns and support tickets, and server-side Meta Conversions API so ad results stay accurate even when browsers block tracking."
+    ],
+    "featureCards": [
+      {
+        "title": "Retail and wholesale pricing",
+        "description": "MOQ, wholesale enquiries, quotes and commission ledger.",
+        "status": "available"
+      },
+      {
+        "title": "Multi-vendor",
+        "description": "Vendors, vendor stock, payouts and pickup points.",
+        "status": "available"
+      },
+      {
+        "title": "Courier booking",
+        "description": "Pathao, Steadfast, Sundarban and manual, with courier suggestions.",
+        "status": "available"
+      },
+      {
+        "title": "Bangladesh address system",
+        "description": "Division, district, upazila and union with delivery zones and rates.",
+        "status": "available"
+      },
+      {
+        "title": "Payments",
+        "description": "Cash on delivery plus bKash and Nagad.",
+        "status": "available"
+      },
+      {
+        "title": "Khata (credit ledger)",
+        "description": "Track dues for regular customers.",
+        "status": "available"
+      },
+      {
+        "title": "Combos and offers",
+        "description": "Product bundles and hero banners.",
+        "status": "available"
+      },
+      {
+        "title": "Marketing tracking",
+        "description": "Meta Pixel, Conversions API, Google Tag Manager and a product catalog feed.",
+        "status": "available"
+      },
+      {
+        "title": "Messenger automation API",
+        "description": "Token-protected API for auto-replies to Messenger and comments.",
+        "status": "available"
+      }
+    ],
+    "benefits": [
+      {
+        "title": "Sell to households and shops from one store.",
+        "text": ""
+      },
+      {
+        "title": "Less manual work booking couriers.",
+        "text": ""
+      },
+      {
+        "title": "More accurate Facebook ad results.",
+        "text": ""
+      },
+      {
+        "title": "Familiar checkout for local buyers with COD and mobile wallets.",
+        "text": ""
+      },
+      {
+        "title": "Easy to add more vendors later.",
+        "text": ""
+      },
+      {
+        "title": "Bangla interface for customers and staff.",
+        "text": ""
+      }
+    ],
+    "clientProblem": "The business needed one store for both retail and wholesale customers, with local couriers and reliable ad tracking, which generic themes couldn't offer.",
+    "solution": "A custom Laravel store with dual pricing, multi-vendor support, courier APIs, BD address-based delivery charges and server-side Meta tracking.",
+    "results": [
+      "Orders, couriers and wholesale quotes in one admin panel.",
+      "Ad events sent from both browser and server.",
+      "[Add real numbers if available, for example orders per month]"
+    ],
+    "archIntro": "A Laravel monolith with service classes for pricing, courier booking and tracking.",
+    "archStack": [
+      "Laravel 12",
+      "PHP 8.2",
+      "MySQL",
+      "Blade",
+      "Tailwind",
+      "Pathao/Steadfast APIs",
+      "Meta CAPI",
+      "GTM"
+    ],
+    "archBullets": [
+      "Courier adapters for Pathao, Steadfast, Sundarban and manual delivery.",
+      "Server-side Conversions API with an encrypted access token.",
+      "OTP-based customer login.",
+      "SEO meta tags and a product catalog feed for ads.",
+      "Over 50 automated tests."
+    ],
+    "archNotes": [
+      "Wholesale and retail share one product catalog, with separate price rules, so stock stays accurate across both."
+    ],
+    "archDisclaimer": "Screens shown use sample products and prices.",
+    "faq": [
+      {
+        "question": "Can I get a store like this for my products?",
+        "answer": "Yes, it works for any product category, not only spices."
+      },
+      {
+        "question": "Which couriers are supported?",
+        "answer": "Pathao, Steadfast and Sundarban, plus manual delivery."
+      },
+      {
+        "question": "Does it support wholesale?",
+        "answer": "Yes, with MOQ, wholesale prices, enquiries and quotes."
+      },
+      {
+        "question": "Will my Facebook ads track correctly?",
+        "answer": "It uses both Meta Pixel and the server-side Conversions API."
+      },
+      {
+        "question": "Can other sellers join?",
+        "answer": "Yes, multi-vendor support is built in."
+      }
+    ],
+    "ctaHeading": "Selling online in Bangladesh?",
+    "ctaText": "Tell me what you sell and how you deliver, and I'll set up a store with your pricing, couriers and payment methods.",
+    "ctaButton": "Request a Custom Quotation",
+    "description": "Small food businesses in Bangladesh sell to households and to shops at the same time, rely on cash on delivery and depend on Facebook ads. Most ready-made e-commerce themes don't handle wholesale pricing, local couriers or accurate ad tracking.\n\nMoslaMart is a Bangla-first store with both retail and wholesale (paikari) selling. Wholesale buyers see minimum order quantities, send enquiries and get quotes. Orders can be booked with Pathao, Steadfast or Sundarban, and delivery charges follow the Bangladesh address system down to union level.\n\nThe shop owner also gets multi-vendor support, a credit ledger (khata) for regular buyers, returns and support tickets, and server-side Meta Conversions API so ad results stay accurate even when browsers block tracking."
+  },
+  {
+    "title": "Mamoni Bosraloy: Bangla Fashion Store with Reliable Stock & COD",
+    "slug": "mamoni-bosraloy-fashion-ecommerce",
+    "category": "eCommerce",
+    "badges": [
+      "Available"
+    ],
+    "featured": false,
+    "sortOrder": 6,
+    "privateRepo": false,
+    "demoOnRequest": true,
+    "shortDescription": "A Bangla-first clothing store with size guides, cash on delivery, stock reservations that prevent overselling, and a Filament admin panel for catalog, orders and content teams.",
+    "technologies": [
+      "Laravel 13",
+      "PHP 8.4",
+      "Filament 5",
+      "Livewire 4",
+      "Tailwind CSS 4",
+      "PostgreSQL 17",
+      "Redis",
+      "Docker"
+    ],
+    "seoTitle": "Fashion E-commerce Website Development (Bangladesh) | Shafiqul Islam",
+    "seoDescription": "Bangla fashion store with size guides, COD, stock reservation, coupons, district-based shipping and a Filament admin with role-based access. Built with Laravel 13.",
+    "heroTitle": "Mamoni Bosraloy: Fashion E-commerce Store Built for Bangladesh",
+    "subtitle": "Customers shop in Bangla and pay on delivery, while the store never sells more than it has in stock, even when many people order at once.",
+    "highlights": [
+      {
+        "title": "No overselling",
+        "text": "Stock is locked and reserved during checkout."
+      },
+      {
+        "title": "COD-ready",
+        "text": "Pending COD orders hold stock for 24 hours."
+      },
+      {
+        "title": "Team admin panel",
+        "text": "Separate roles for catalog, orders and content."
+      },
+      {
+        "title": "Tested under load",
+        "text": "Concurrency tests on PostgreSQL."
+      }
+    ],
+    "industry": "Fashion / clothing retail",
+    "role": "Full-stack developer",
+    "duration": "[X months]",
+    "imageAlt": "Mamoni Bosraloy fashion e-commerce store (concept)",
+    "aboutEyebrow": "About the project",
+    "aboutHeading": "A clothing store that keeps stock and prices right",
+    "aboutParagraphs": [
+      "Clothing shops in Bangladesh move online through Facebook pages, but stock and order tracking stay on paper. When a product sells out, orders still come in, and customers who paid or waited get cancelled.",
+      "Mamoni Bosraloy is a Bangla-first store with size guides, fabric details and cash on delivery. Prices are always calculated on the server, coupons are checked at checkout, and every order follows clear steps from pending to delivered, with returns that put stock back.",
+      "Behind the store is a Filament admin panel with roles for catalog managers, order managers and content editors, plus CSV import for products and district-based shipping zones."
+    ],
+    "featureCards": [
+      {
+        "title": "Product catalog",
+        "description": "Fabric, badges, size guides and multiple images.",
+        "status": "available"
+      },
+      {
+        "title": "Smart cart and checkout",
+        "description": "Server-side prices, coupons and protection against double orders.",
+        "status": "available"
+      },
+      {
+        "title": "Stock reservation",
+        "description": "Stock locked during checkout and held 24 hours for pending COD orders.",
+        "status": "available"
+      },
+      {
+        "title": "Order workflow",
+        "description": "Pending, confirmed, shipped, delivered, with returns and restock.",
+        "status": "available"
+      },
+      {
+        "title": "Shipping zones",
+        "description": "Delivery charges by district.",
+        "status": "available"
+      },
+      {
+        "title": "Admin panel",
+        "description": "Filament dashboard with role-based access.",
+        "status": "available"
+      },
+      {
+        "title": "CSV import",
+        "description": "Add or update many products at once.",
+        "status": "available"
+      },
+      {
+        "title": "Guest orders",
+        "description": "Signed links let guests check their order.",
+        "status": "available"
+      },
+      {
+        "title": "SEO",
+        "description": "Product structured data (JSON-LD) for search results.",
+        "status": "available"
+      }
+    ],
+    "benefits": [
+      {
+        "title": "No more cancelled orders because of wrong stock.",
+        "text": ""
+      },
+      {
+        "title": "Prices and discounts can't be changed from the browser.",
+        "text": ""
+      },
+      {
+        "title": "Staff work only in the parts of the admin they need.",
+        "text": ""
+      },
+      {
+        "title": "Faster product uploads with CSV.",
+        "text": ""
+      },
+      {
+        "title": "Products show better in Google with structured data.",
+        "text": ""
+      },
+      {
+        "title": "Ready to add online payment later.",
+        "text": ""
+      }
+    ],
+    "clientProblem": "The shop needed an online store where stock stays correct, COD orders are handled safely and different staff can manage catalog and orders.",
+    "solution": "A Laravel 13 store with stock locking and reservations, a server-side checkout, an order workflow with returns, and a Filament admin with roles.",
+    "results": [
+      "Stock stays correct even with many orders at once (covered by concurrency tests).",
+      "Catalog, orders and content managed by separate roles.",
+      "[Add launch details or numbers when live]"
+    ],
+    "archIntro": "A modern Laravel stack with service classes for cart, inventory, checkout and orders.",
+    "archStack": [
+      "Laravel 13",
+      "PHP 8.4",
+      "Filament 5",
+      "Livewire 4",
+      "Tailwind 4",
+      "PostgreSQL 17",
+      "Redis",
+      "Docker",
+      "GitHub Actions"
+    ],
+    "archBullets": [
+      "Prices stored in poisha (integer) to avoid rounding errors.",
+      "Row locks and reservations in InventoryService to stop overselling.",
+      "Idempotent checkout so a double click never creates two orders.",
+      "Audit log of admin actions.",
+      "PHPUnit, PostgreSQL concurrency tests and Playwright browser tests in CI."
+    ],
+    "archNotes": [
+      "Online payment gateways are prepared as separate providers and can be switched on when the shop is ready."
+    ],
+    "archDisclaimer": "Product images and prices shown are samples.",
+    "faq": [
+      {
+        "question": "Can this be used for my clothing brand?",
+        "answer": "Yes, with your branding, categories and shipping rules."
+      },
+      {
+        "question": "Does it support online payment?",
+        "answer": "Cash on delivery is live; bKash, Nagad or SSLCommerz can be added."
+      },
+      {
+        "question": "What stops overselling?",
+        "answer": "Stock is locked and reserved during checkout and held for pending COD orders."
+      },
+      {
+        "question": "Can my staff manage it?",
+        "answer": "Yes, the admin has separate roles for catalog, orders and content."
+      },
+      {
+        "question": "Is it mobile friendly?",
+        "answer": "Yes, it's designed mobile-first."
+      }
+    ],
+    "ctaHeading": "Moving your clothing shop online?",
+    "ctaText": "Tell me about your products and how you deliver, and I'll set up a store with your branding and shipping rules.",
+    "ctaButton": "Request a Custom Quotation",
+    "description": "Clothing shops in Bangladesh move online through Facebook pages, but stock and order tracking stay on paper. When a product sells out, orders still come in, and customers who paid or waited get cancelled.\n\nMamoni Bosraloy is a Bangla-first store with size guides, fabric details and cash on delivery. Prices are always calculated on the server, coupons are checked at checkout, and every order follows clear steps from pending to delivered, with returns that put stock back.\n\nBehind the store is a Filament admin panel with roles for catalog managers, order managers and content editors, plus CSV import for products and district-based shipping zones."
+  }
+]

@@ -11,6 +11,8 @@ export const projectCategoryOptions = [
   { label: 'Blog / CMS', value: 'Blog' },
   { label: 'Dashboard / Admin', value: 'Dashboard' },
   { label: 'SaaS', value: 'SaaS' },
+  { label: 'EdTech / Exams', value: 'EdTech' },
+  { label: 'Matrimony Platform', value: 'Matrimony Platform' },
   { label: 'Portfolio', value: 'Portfolio' },
   { label: 'Other', value: 'Other' },
 ]

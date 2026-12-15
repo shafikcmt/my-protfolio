@@ -9,7 +9,8 @@
     "lint": "next lint",
     "seed": "node scripts/seed.js",
     "seed:reset": "node scripts/seed.js --reset",
-    "seed:service-drafts": "node scripts/seed-service-drafts.js"
+    "seed:service-drafts": "node scripts/seed-service-drafts.js",
+    "seed:case-studies": "node scripts/seed-case-studies.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.5.0",

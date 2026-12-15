@@ -171,8 +171,8 @@ export function Benefits({
             <div className="flex h-full items-start gap-3 rounded-2xl border border-slate-200/80 bg-white p-5">
               <CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-teal-600" />
               <div>
-                <h3 className="text-sm font-black text-slate-900">{b.title}</h3>
-                <p className="mt-1 text-sm leading-6 text-slate-600">{b.text}</p>
+                <h3 className={`text-sm text-slate-900 ${b.text ? 'font-black' : 'font-semibold leading-6'}`}>{b.title}</h3>
+                {b.text && <p className="mt-1 text-sm leading-6 text-slate-600">{b.text}</p>}
               </div>
             </div>
           </StaggerItem>
