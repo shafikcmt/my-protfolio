@@ -1,5 +1,6 @@
 'use client'
 
+import { optimizedImage } from '@/lib/media'
 import Link from 'next/link'
 import ProjectsSection from '@/components/sections/ProjectsSection'
 import GarmentsSolutions from '@/components/home/GarmentsSolutions'
@@ -529,7 +530,7 @@ export default function HomeClient({
                   className="group block h-full overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white shadow-sm transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1.5 hover:border-teal-100 hover:shadow-[0_18px_44px_rgba(15,23,42,0.12)]">
                   <div className="relative h-44 overflow-hidden bg-gradient-to-br from-slate-900 to-teal-900">
                     {project.screenshots?.[0] || project.image ? (
-                      <img loading="lazy" decoding="async" src={project.screenshots?.[0] || project.image} alt={project.imageAlt || project.title}
+                      <img loading="lazy" decoding="async" src={optimizedImage(project.screenshots?.[0] || project.image, 800)} alt={project.imageAlt || project.title}
                         className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-110" />
                     ) : (
                       <ProjectPlaceholder title={project.title} tags={project.technologies} />

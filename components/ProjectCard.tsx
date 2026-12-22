@@ -1,5 +1,6 @@
 'use client'
 
+import { optimizedImage } from '@/lib/media'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { ExternalLink, Code2, ArrowUpRight, Star } from 'lucide-react'
@@ -54,7 +55,7 @@ export default function ProjectCard({
         {image ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={image}
+            src={optimizedImage(image, 800)}
             alt={imageAlt || title}
             loading="lazy"
             decoding="async"

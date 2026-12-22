@@ -56,3 +56,16 @@ export function toUrlList(value: unknown): string[] {
     .map((v) => v.trim())
     .filter(Boolean)
 }
+
+/**
+ * Ask Cloudinary for a resized, compressed copy (WebP/AVIF where supported)
+ * instead of the original upload. Other URLs, and URLs that already carry a
+ * transformation, are returned unchanged.
+ */
+export function optimizedImage(url: string | undefined, width: number) {
+  if (!url) return ''
+  return url.replace(
+    /(res\.cloudinary\.com\/[^/]+\/image\/upload\/)(?=v\d+\/)/,
+    `$1f_auto,q_auto,c_limit,w_${width}/`
+  )
+}

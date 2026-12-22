@@ -126,6 +126,13 @@ fixed line or TV limit; figures such as "6 lines, 3 TVs" appear only as a labell
 ### 2026-12-22 — handoff
 Wrote this file and `CLAUDE.md`.
 
+### 2026-12-22 — "site is slow" report
+From a US test server the site was fast (home loaded in about 1.2 s), so the slowness the owner
+saw is probably on the network path to Cloudflare/Vercel (not verified from Bangladesh).
+Added `optimizedImage()` in `lib/media.ts` so Cloudinary images are served resized and
+compressed. It is on branch `claude/modest-wozniak-zhxelc`, not yet on `master`, and the size
+saving has not been measured.
+
 ## 5. Current state (checked 2026-12-22)
 
 - `master` was at `436138f` when checked, and Vercel reported that deployment successful.

@@ -25,7 +25,7 @@ import {
 import ProjectPlaceholder from '@/components/ProjectPlaceholder'
 import { isRealUrl } from '@/lib/site'
 import { projectCover, projectCoverAlt, type GalleryItem, type ProjectCaseStudy } from '@/lib/projectProfile'
-import { getEmbedUrl, isDirectVideo } from '@/lib/media'
+import { getEmbedUrl, isDirectVideo, optimizedImage } from '@/lib/media'
 import { groupFeatures } from '@/lib/features'
 import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal'
 import {
@@ -100,7 +100,7 @@ function VideoPlayer({ url, title, poster }: { url: string; title: string; poste
   return (
     <div className="aspect-video overflow-hidden rounded-xl border border-slate-200 bg-slate-900">
       {direct ? (
-        <video src={url} controls preload="none" poster={poster} playsInline className="h-full w-full" aria-label={`${title} video`} />
+        <video src={url} controls preload="none" poster={optimizedImage(poster, 1200) || undefined} playsInline className="h-full w-full" aria-label={`${title} video`} />
       ) : ytId && !playing ? (
         <button
           type="button"
@@ -110,7 +110,7 @@ function VideoPlayer({ url, title, poster }: { url: string; title: string; poste
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={poster || `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`}
+            src={optimizedImage(poster, 1200) || `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`}
             alt=""
             loading="lazy"
             decoding="async"
@@ -325,7 +325,7 @@ function ScreenshotGallery({
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={item.url}
+              src={optimizedImage(item.url, 800)}
               alt={item.alt}
               loading="lazy"
               decoding="async"
@@ -361,7 +361,7 @@ function ScreenshotGallery({
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={items[lightboxIndex].url}
+                src={optimizedImage(items[lightboxIndex].url, 1600)}
                 alt={items[lightboxIndex].alt}
                 className="max-h-[85vh] rounded-xl object-contain shadow-2xl"
               />
@@ -656,7 +656,7 @@ export default function ProjectDetailClient({
               ) : hasImage ? (
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img
-                  src={bannerImage}
+                  src={optimizedImage(bannerImage, 1200)}
                   alt={bannerAlt}
                   className="aspect-video w-full object-cover transition duration-700 hover:scale-[1.03]"
                   onError={() => setImgError(true)}

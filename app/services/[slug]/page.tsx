@@ -1,3 +1,4 @@
+import { optimizedImage } from '@/lib/media'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -239,7 +240,7 @@ export default async function ServiceDetailPage({ params }: { params: { slug: st
                         <div className="aspect-video overflow-hidden bg-slate-100">
                           {cover ? (
                             // eslint-disable-next-line @next/next/no-img-element
-                            <img src={cover} alt={projectCoverAlt(p)} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                            <img src={optimizedImage(cover, 800)} alt={projectCoverAlt(p)} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
                           ) : (
                             <ProjectPlaceholder title={p.title} tags={p.technologies} />
                           )}
