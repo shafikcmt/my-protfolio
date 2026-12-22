@@ -130,8 +130,8 @@ Wrote this file and `CLAUDE.md`.
 From a US test server the site was fast (home loaded in about 1.2 s), so the slowness the owner
 saw is probably on the network path to Cloudflare/Vercel (not verified from Bangladesh).
 Added `optimizedImage()` in `lib/media.ts` so Cloudinary images are served resized and
-compressed. It is on branch `claude/modest-wozniak-zhxelc`, not yet on `master`, and the size
-saving has not been measured.
+compressed. Merged to `master` at the owner's request the same day; the size saving has not
+been measured.
 
 ## 5. Current state (checked 2026-12-22)
 
